@@ -4,105 +4,110 @@
 # Guide package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, 2024.
 #
-#, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: OTOBO Installation Guide rel-10.1\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2024-05-16 09:50+0200\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
+"PO-Revision-Date: 2026-10-13 17:41+0000\n"
+"Last-Translator: Balázs Úr <balazs@urbalazs.hu>\n"
+"Language-Team: Hungarian <http://translate.otobo.org/projects/manual-"
+"itsmcore/rel-10_1/hu/>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.4.0\n"
+"Language: hu\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 2026.9\n"
 
 #: ../../content/index.rst:16
 msgid "Sacrifice to Sphinx"
-msgstr ""
+msgstr "Áldozat a Szfinxnek"
 
 #: ../../content/index.rst:19
 msgid "Description"
-msgstr ""
+msgstr "Leírás"
 
 #: ../../content/index.rst:20
 msgid "The OTOBO::ITSM Core package."
-msgstr ""
+msgstr "Az OTOBO::ITSM alapcsomag."
 
 #: ../../content/index.rst:23
 msgid "System requirements"
-msgstr ""
+msgstr "Rendszerkövetelmények"
 
 #: ../../content/index.rst:26
 msgid "Framework"
-msgstr ""
+msgstr "Keretrendszer"
 
 #: ../../content/index.rst:27
 msgid "OTOBO 10.1.x"
-msgstr ""
+msgstr "OTOBO 10.1.x"
 
 #: ../../content/index.rst:30
 msgid "Packages"
-msgstr ""
+msgstr "Csomagok"
 
 #: ../../content/index.rst:31
 msgid "GeneralCatalog 10.1.3"
-msgstr ""
+msgstr "GeneralCatalog 10.1.3"
 
 #: ../../content/index.rst:34
 msgid "Third-party software"
-msgstr ""
+msgstr "Harmadik féltől származó szoftverek"
 
 #: ../../content/index.rst:35
 msgid "\\-"
-msgstr ""
+msgstr "\\-"
 
 #: ../../content/index.rst:38
 msgid "Usage"
-msgstr ""
+msgstr "Használat"
 
 #: ../../content/index.rst:41
 msgid "Setup"
-msgstr ""
+msgstr "Beállítás"
 
 #: ../../content/index.rst:44
 msgid "Configuration Reference"
-msgstr ""
+msgstr "Beállítások hivatkozása"
 
 #: ../../content/index.rst:47
 msgid "Core"
-msgstr ""
+msgstr "Core"
 
 #: ../../content/index.rst:50
 msgid "ProductName"
-msgstr ""
+msgstr "ProductName"
 
 #: ../../content/index.rst:51
 msgid ""
 "Defines the name of the application, shown in the web interface, tabs and"
 " title bar of the web browser."
 msgstr ""
+"Meghatározza annak az alkalmazásnak a nevét, amely a webes felületen, a "
+"füleken és a webböngésző címsorában jelenik meg."
 
 #: ../../content/index.rst:54
 msgid "Core::GeneralCatalog"
-msgstr ""
+msgstr "Core::GeneralCatalog"
 
 #: ../../content/index.rst:57
 msgid "GeneralCatalogPreferences###IncidentStates"
-msgstr ""
+msgstr "GeneralCatalogPreferences###IncidentStates"
 
 #: ../../content/index.rst:58
 msgid "Parameters for the incident states in the preference view."
-msgstr ""
+msgstr "Paraméterek az incidensállapotokhoz a beállítások nézetben."
 
 #: ../../content/index.rst:61
 msgid "Core::ITSMCore"
-msgstr ""
+msgstr "Core::ITSMCore"
 
 #: ../../content/index.rst:64
 msgid "ITSM::Core::IncidentLinkTypeDirection"
-msgstr ""
+msgstr "ITSM::Core::IncidentLinkTypeDirection"
 
 #: ../../content/index.rst:65
 msgid ""
@@ -121,92 +126,124 @@ msgid ""
 "Admin::ITSM::IncidentState::Recalculate SO THAT ALL INCIDENT STATES WILL "
 "BE RECALCULATED BASED ON THE NEW SETTINGS!"
 msgstr ""
+"A hivatkozások típusának és irányának beállítása, hogy használható legyen az "
+"incidensállapot kiszámításához A kulcs a hivatkozástípus neve (ahogy a "
+"LinkObject::Type értékében van meghatározva), és az érték az "
+"IncidentLinkType iránya, amelyet követnie kell az incidensállapot "
+"kiszámításához. Például ha az IncidentLinkType „DependsOn” értékre van "
+"állítva, és az irány „Forrás”, akkor csak a „Depends on” hivatkozások "
+"lesznek követve (és nem az ellentétes „Required for” hivatkozás) az "
+"incidensállapot kiszámításához. Hozzáadhat további hivatkozástípusokat és "
+"irányokat, ahogy csak szeretné, például „Includes” a „Cél” iránnyal. Minden "
+"LinkObject::Type rendszerbeállítási lehetőségben meghatározott "
+"hivatkozástípus lehetséges, és az irány „Forrás”, „Cél” vagy „Mindkettő” "
+"lehet. FONTOS: MIUTÁN VÁLTOZTATÁSOKAT HAJTOTT VÉGRE EZEN A "
+"RENDSZERBEÁLLÍTÁSON, LE KELL FUTTATNIA a „bin/otobo.Console.pl "
+"Admin::ITSM::IncidentState::Recalculate” KONZOLPARANCSOT AZÉRT, HOGY MINDEN "
+"INCIDENSÁLLAPOT ÚJRA KISZÁMÍTÁSRA KERÜLJÖN AZ ÚJ BEÁLLÍTÁSOK ALAPJÁN!"
 
 #: ../../content/index.rst:68
 msgid "Core::LinkObject"
-msgstr ""
+msgstr "Core::LinkObject"
 
 #: ../../content/index.rst:71
 msgid "LinkObject::ViewMode"
-msgstr ""
+msgstr "LinkObject::ViewMode"
 
 #: ../../content/index.rst:72
 msgid "Determines the way the linked objects are displayed in each zoom mask."
 msgstr ""
+"Meghatározza annak a módját, ahogyan a kapcsolt objektumok megjelenítésre "
+"kerülnek minden egyes nagyítási maszkban."
 
 #: ../../content/index.rst:75
 msgid "LinkObject::PossibleLink###3282"
-msgstr ""
+msgstr "LinkObject::PossibleLink###3282"
 
 #: ../../content/index.rst:76
 msgid ""
 "This setting defines that a 'Service' object can be linked with 'FAQ' "
 "objects using the 'RelevantTo' link type."
 msgstr ""
+"Ez a beállítás határozza meg, hogy egy „Service” objektum összeköthető-e a „"
+"FAQ” objektumokkal a „RelevantTo” hivatkozástípus használatával."
 
 #: ../../content/index.rst:79
 msgid "LinkObject::PossibleLink###3400"
-msgstr ""
+msgstr "LinkObject::PossibleLink###3400"
 
 #: ../../content/index.rst:80
 msgid ""
 "This setting defines that a 'ITSMWorkOrder' object can be linked with "
 "'Service' objects using the 'Normal' link type."
 msgstr ""
+"Ez a beállítás határozza meg, hogy egy „ITSMWorkOrder” objektum összeköthető-"
+"e a „Service” objektumokkal a „Normal” hivatkozástípus használatával."
 
 #: ../../content/index.rst:83
 msgid "LinkObject::PossibleLink###3401"
-msgstr ""
+msgstr "LinkObject::PossibleLink###3401"
 
 #: ../../content/index.rst:84
 msgid ""
 "This setting defines that a 'ITSMWorkOrder' object can be linked with "
 "'Service' objects using the 'DependsOn' link type."
 msgstr ""
+"Ez a beállítás határozza meg, hogy egy „ITSMWorkOrder” objektum összeköthető-"
+"e a „Service” objektumokkal a „DependsOn” hivatkozástípus használatával."
 
 #: ../../content/index.rst:87
 msgid "LinkObject::PossibleLink###3410"
-msgstr ""
+msgstr "LinkObject::PossibleLink###3410"
 
 #: ../../content/index.rst:88
 msgid ""
 "This setting defines that a 'ITSMWorkOrder' object can be linked with "
 "'ITSMConfigItem' objects using the 'Normal' link type."
 msgstr ""
+"Ez a beállítás határozza meg, hogy egy „ITSMWorkOrder” objektum összeköthető-"
+"e az „ITSMConfigItem” objektumokkal a „Normal” hivatkozástípus használatával."
 
 #: ../../content/index.rst:91
 msgid "LinkObject::PossibleLink###3411"
-msgstr ""
+msgstr "LinkObject::PossibleLink###3411"
 
 #: ../../content/index.rst:92
 msgid ""
 "This setting defines that a 'ITSMWorkOrder' object can be linked with "
 "'ITSMConfigItem' objects using the 'DependsOn' link type."
 msgstr ""
+"Ez a beállítás határozza meg, hogy egy „ITSMWorkOrder” objektum összeköthető-"
+"e az „ITSMConfigItem” objektumokkal a „DependsOn” hivatkozástípus "
+"használatával."
 
 #: ../../content/index.rst:95
 msgid "LinkObject::PossibleLink###3412"
-msgstr ""
+msgstr "LinkObject::PossibleLink###3412"
 
 #: ../../content/index.rst:96
 msgid ""
 "This setting defines that a 'ITSMWorkOrder' object can be linked with "
 "'Ticket' objects using the 'Normal' link type."
 msgstr ""
+"Ez a beállítás határozza meg, hogy egy „ITSMWorkOrder” objektum összeköthető-"
+"e a „Ticket” objektumokkal a „Normal” hivatkozástípus használatával."
 
 #: ../../content/index.rst:99
 msgid "LinkObject::PossibleLink###3420"
-msgstr ""
+msgstr "LinkObject::PossibleLink###3420"
 
 #: ../../content/index.rst:100
 msgid ""
 "This setting defines that a 'ITSMChange' object can be linked with "
 "'Ticket' objects using the 'Normal' link type."
 msgstr ""
+"Ez a beállítás határozza meg, hogy egy „ITSMChange” objektum összeköthető-e "
+"a „Ticket” objektumokkal a „Normal” hivatkozástípus használatával."
 
 #: ../../content/index.rst:103
 msgid "LinkObject::Type###AlternativeTo"
-msgstr ""
+msgstr "LinkObject::Type###AlternativeTo"
 
 #: ../../content/index.rst:104
 msgid ""
@@ -215,10 +252,14 @@ msgid ""
 "directional one. If the values are different, the resulting link is a "
 "directional link."
 msgstr ""
+"Ez a beállítás határozza meg az „AlternativeTo” hivatkozástípust. Ha a "
+"forrásnév a célnév ugyanazt az értéket tartalmazza, akkor az eredményül "
+"kapott hivatkozás nem lesz irányított. Ha az értékek eltérnek, akkor az "
+"eredményül kapott hivatkozás irányított hivatkozás lesz."
 
 #: ../../content/index.rst:107
 msgid "LinkObject::Type###ConnectedTo"
-msgstr ""
+msgstr "LinkObject::Type###ConnectedTo"
 
 #: ../../content/index.rst:108
 msgid ""
@@ -227,10 +268,14 @@ msgid ""
 "directional one. If the values are different, the resulting link is a "
 "directional link."
 msgstr ""
+"Ez a beállítás határozza meg a „ConnectedTo” hivatkozástípust. Ha a "
+"forrásnév a célnév ugyanazt az értéket tartalmazza, akkor az eredményül "
+"kapott hivatkozás nem lesz irányított. Ha az értékek eltérnek, akkor az "
+"eredményül kapott hivatkozás irányított hivatkozás lesz."
 
 #: ../../content/index.rst:111
 msgid "LinkObject::Type###DependsOn"
-msgstr ""
+msgstr "LinkObject::Type###DependsOn"
 
 #: ../../content/index.rst:112
 msgid ""
@@ -239,10 +284,14 @@ msgid ""
 "directional one. If the values are different, the resulting link is a "
 "directional link."
 msgstr ""
+"Ez a beállítás határozza meg a „DependsOn” hivatkozástípust. Ha a forrásnév "
+"a célnév ugyanazt az értéket tartalmazza, akkor az eredményül kapott "
+"hivatkozás nem lesz irányított. Ha az értékek eltérnek, akkor az eredményül "
+"kapott hivatkozás irányított hivatkozás lesz."
 
 #: ../../content/index.rst:115
 msgid "LinkObject::Type###Includes"
-msgstr ""
+msgstr "LinkObject::Type###Includes"
 
 #: ../../content/index.rst:116
 msgid ""
@@ -251,10 +300,14 @@ msgid ""
 "directional one. If the values are different, the resulting link is a "
 "directional link."
 msgstr ""
+"Ez a beállítás határozza meg az „Includes” hivatkozástípust. Ha a forrásnév "
+"a célnév ugyanazt az értéket tartalmazza, akkor az eredményül kapott "
+"hivatkozás nem lesz irányított. Ha az értékek eltérnek, akkor az eredményül "
+"kapott hivatkozás irányított hivatkozás lesz."
 
 #: ../../content/index.rst:119
 msgid "LinkObject::Type###RelevantTo"
-msgstr ""
+msgstr "LinkObject::Type###RelevantTo"
 
 #: ../../content/index.rst:120
 msgid ""
@@ -263,174 +316,224 @@ msgid ""
 "directional one. If the values are different, the resulting link is a "
 "directional link."
 msgstr ""
+"Ez a beállítás határozza meg a „RelevantTo” hivatkozástípust. Ha a forrásnév "
+"a célnév ugyanazt az értéket tartalmazza, akkor az eredményül kapott "
+"hivatkozás nem lesz irányított. Ha az értékek eltérnek, akkor az eredményül "
+"kapott hivatkozás irányított hivatkozás lesz."
 
 #: ../../content/index.rst:123
 msgid "LinkObject::PossibleLink###3200"
-msgstr ""
+msgstr "LinkObject::PossibleLink###3200"
 
 #: ../../content/index.rst:124
 msgid ""
 "This setting defines that a 'ITSMConfigItem' object can be linked with "
 "other 'ITSMConfigItem' objects using the 'AlternativeTo' link type."
 msgstr ""
+"Ez a beállítás határozza meg, hogy egy „ITSMConfigItem” objektum "
+"összeköthető-e más „ITSMConfigItem” objektumokkal az „AlternativeTo” "
+"hivatkozástípus használatával."
 
 #: ../../content/index.rst:127
 msgid "LinkObject::PossibleLink###3201"
-msgstr ""
+msgstr "LinkObject::PossibleLink###3201"
 
 #: ../../content/index.rst:128
 msgid ""
 "This setting defines that a 'ITSMConfigItem' object can be linked with "
 "other 'ITSMConfigItem' objects using the 'ConnectedTo' link type."
 msgstr ""
+"Ez a beállítás határozza meg, hogy egy „ITSMConfigItem” objektum "
+"összeköthető-e más „ITSMConfigItem” objektumokkal a „ConnectedTo” "
+"hivatkozástípus használatával."
 
 #: ../../content/index.rst:131
 msgid "LinkObject::PossibleLink###3202"
-msgstr ""
+msgstr "LinkObject::PossibleLink###3202"
 
 #: ../../content/index.rst:132
 msgid ""
 "This setting defines that a 'ITSMConfigItem' object can be linked with "
 "other 'ITSMConfigItem' objects using the 'DependsOn' link type."
 msgstr ""
+"Ez a beállítás határozza meg, hogy egy „ITSMConfigItem” objektum "
+"összeköthető-e más „ITSMConfigItem” objektumokkal a „DependsOn” "
+"hivatkozástípus használatával."
 
 #: ../../content/index.rst:135
 msgid "LinkObject::PossibleLink###3203"
-msgstr ""
+msgstr "LinkObject::PossibleLink###3203"
 
 #: ../../content/index.rst:136
 msgid ""
 "This setting defines that a 'ITSMConfigItem' object can be linked with "
 "other 'ITSMConfigItem' objects using the 'Includes' link type."
 msgstr ""
+"Ez a beállítás határozza meg, hogy egy „ITSMConfigItem” objektum "
+"összeköthető-e más „ITSMConfigItem” objektumokkal az „Includes” "
+"hivatkozástípus használatával."
 
 #: ../../content/index.rst:139
 msgid "LinkObject::PossibleLink###3204"
-msgstr ""
+msgstr "LinkObject::PossibleLink###3204"
 
 #: ../../content/index.rst:140
 msgid ""
 "This setting defines that a 'ITSMConfigItem' object can be linked with "
 "other 'ITSMConfigItem' objects using the 'RelevantTo' link type."
 msgstr ""
+"Ez a beállítás határozza meg, hogy egy „ITSMConfigItem” objektum "
+"összeköthető-e más „ITSMConfigItem” objektumokkal a „RelevantTo” "
+"hivatkozástípus használatával."
 
 #: ../../content/index.rst:143
 msgid "LinkObject::PossibleLink###3220"
-msgstr ""
+msgstr "LinkObject::PossibleLink###3220"
 
 #: ../../content/index.rst:144
 msgid ""
 "This setting defines that a 'ITSMConfigItem' object can be linked with "
 "'Ticket' objects using the 'AlternativeTo' link type."
 msgstr ""
+"Ez a beállítás határozza meg, hogy egy „ITSMConfigItem” objektum "
+"összeköthető-e a „Ticket” objektumokkal az „AlternativeTo” hivatkozástípus "
+"használatával."
 
 #: ../../content/index.rst:147
 msgid "LinkObject::PossibleLink###3221"
-msgstr ""
+msgstr "LinkObject::PossibleLink###3221"
 
 #: ../../content/index.rst:148
 msgid ""
 "This setting defines that a 'ITSMConfigItem' object can be linked with "
 "'Ticket' objects using the 'DependsOn' link type."
 msgstr ""
+"Ez a beállítás határozza meg, hogy egy „ITSMConfigItem” objektum "
+"összeköthető-e a „Ticket” objektumokkal a „DependsOn” hivatkozástípus "
+"használatával."
 
 #: ../../content/index.rst:151
 msgid "LinkObject::PossibleLink###3222"
-msgstr ""
+msgstr "LinkObject::PossibleLink###3222"
 
 #: ../../content/index.rst:152
 msgid ""
 "This setting defines that a 'ITSMConfigItem' object can be linked with "
 "'Ticket' objects using the 'RelevantTo' link type."
 msgstr ""
+"Ez a beállítás határozza meg, hogy egy „ITSMConfigItem” objektum "
+"összeköthető-e a „Ticket” objektumokkal a „RelevantTo” hivatkozástípus "
+"használatával."
 
 #: ../../content/index.rst:155
 msgid "LinkObject::PossibleLink###3240"
-msgstr ""
+msgstr "LinkObject::PossibleLink###3240"
 
 #: ../../content/index.rst:156
 msgid ""
 "This setting defines that a 'ITSMConfigItem' object can be linked with "
 "'Service' objects using the 'AlternativeTo' link type."
 msgstr ""
+"Ez a beállítás határozza meg, hogy egy „ITSMConfigItem” objektum "
+"összeköthető-e a „Service” objektumokkal az „AlternativeTo” hivatkozástípus "
+"használatával."
 
 #: ../../content/index.rst:159
 msgid "LinkObject::PossibleLink###3241"
-msgstr ""
+msgstr "LinkObject::PossibleLink###3241"
 
 #: ../../content/index.rst:160
 msgid ""
 "This setting defines that a 'ITSMConfigItem' object can be linked with "
 "'Service' objects using the 'DependsOn' link type."
 msgstr ""
+"Ez a beállítás határozza meg, hogy egy „ITSMConfigItem” objektum "
+"összeköthető-e a „Service” objektumokkal a „DependsOn” hivatkozástípus "
+"használatával."
 
 #: ../../content/index.rst:163
 msgid "LinkObject::PossibleLink###3242"
-msgstr ""
+msgstr "LinkObject::PossibleLink###3242"
 
 #: ../../content/index.rst:164
 msgid ""
 "This setting defines that a 'ITSMConfigItem' object can be linked with "
 "'Service' objects using the 'RelevantTo' link type."
 msgstr ""
+"Ez a beállítás határozza meg, hogy egy „ITSMConfigItem” objektum "
+"összeköthető-e a „Service” objektumokkal a „RelevantTo” hivatkozástípus "
+"használatával."
 
 #: ../../content/index.rst:167
 msgid "LinkObject::PossibleLink###3260"
-msgstr ""
+msgstr "LinkObject::PossibleLink###3260"
 
 #: ../../content/index.rst:168
 msgid ""
 "This setting defines that a 'ITSMConfigItem' object can be linked with "
 "'FAQ' objects using the 'Normal' link type."
 msgstr ""
+"Ez a beállítás határozza meg, hogy egy „ITSMConfigItem” objektum "
+"összeköthető-e a „FAQ” objektumokkal a „Normal” hivatkozástípus "
+"használatával."
 
 #: ../../content/index.rst:171
 msgid "LinkObject::PossibleLink###3261"
-msgstr ""
+msgstr "LinkObject::PossibleLink###3261"
 
 #: ../../content/index.rst:172
 msgid ""
 "This setting defines that a 'ITSMConfigItem' object can be linked with "
 "'FAQ' objects using the 'ParentChild' link type."
 msgstr ""
+"Ez a beállítás határozza meg, hogy egy „ITSMConfigItem” objektum "
+"összeköthető-e a „FAQ” objektumokkal a „ParentChild” hivatkozástípus "
+"használatával."
 
 #: ../../content/index.rst:175
 msgid "LinkObject::PossibleLink###3262"
-msgstr ""
+msgstr "LinkObject::PossibleLink###3262"
 
 #: ../../content/index.rst:176
 msgid ""
 "This setting defines that a 'ITSMConfigItem' object can be linked with "
 "'FAQ' objects using the 'RelevantTo' link type."
 msgstr ""
+"Ez a beállítás határozza meg, hogy egy „ITSMConfigItem” objektum "
+"összeköthető-e a „FAQ” objektumokkal a „RelevantTo” hivatkozástípus "
+"használatával."
 
 #: ../../content/index.rst:179
 msgid "LinkObject::PossibleLink###3280"
-msgstr ""
+msgstr "LinkObject::PossibleLink###3280"
 
 #: ../../content/index.rst:180
 msgid ""
 "This setting defines that a 'Service' object can be linked with 'FAQ' "
 "objects using the 'Normal' link type."
 msgstr ""
+"Ez a beállítás határozza meg, hogy egy „Service” objektum összeköthető-e a „"
+"FAQ” objektumokkal a „Normal” hivatkozástípus használatával."
 
 #: ../../content/index.rst:183
 msgid "LinkObject::PossibleLink###3281"
-msgstr ""
+msgstr "LinkObject::PossibleLink###3281"
 
 #: ../../content/index.rst:184
 msgid ""
 "This setting defines that a 'Service' object can be linked with 'FAQ' "
 "objects using the 'ParentChild' link type."
 msgstr ""
+"Ez a beállítás határozza meg, hogy egy „Service” objektum összeköthető-e a „"
+"FAQ” objektumokkal a „ParentChild” hivatkozástípus használatával."
 
 #: ../../content/index.rst:187
 msgid "Core::Package"
-msgstr ""
+msgstr "Core::Package"
 
 #: ../../content/index.rst:190
 msgid "Package::RepositoryList"
-msgstr ""
+msgstr "Package::RepositoryList"
 
 #: ../../content/index.rst:191
 msgid ""
@@ -439,14 +542,17 @@ msgid ""
 "Key=\"http://example.com/otobo/public.pl?Action=PublicRepository;File=\" "
 "and Content=\"Some Name\"."
 msgstr ""
+"Meghatározza az interneten lévő tárolók listáját. Egy másik telepítés is "
+"használható tárolóként, például: Kulcs=„http://example.com/otobo/"
+"public.pl?Action=PublicRepository;File=” és Tartalom=„Valamilyen név”."
 
 #: ../../content/index.rst:194
 msgid "Core::Ticket"
-msgstr ""
+msgstr "Core::Ticket"
 
 #: ../../content/index.rst:197
 msgid "Ticket::Service"
-msgstr ""
+msgstr "Ticket::Service"
 
 #: ../../content/index.rst:198
 msgid ""
@@ -454,127 +560,133 @@ msgid ""
 "network, ...), and escalation attributes for SLAs (if ticket service/SLA "
 "feature is enabled)."
 msgstr ""
+"Lehetővé teszi szolgáltatások és SLA-k meghatározását a jegyekhez (például e-"
+"mail, asztali, hálózat, …), és eszkalációs attribútumokat az SLA-khoz (ha a "
+"jegy szolgáltatás/SLA funkció engedélyezve van)."
 
 #: ../../content/index.rst:201
 msgid "Frontend::Admin::ModuleRegistration"
-msgstr ""
+msgstr "Frontend::Admin::ModuleRegistration"
 
 #: ../../content/index.rst:204
 msgid "Frontend::Module###AdminITSMCIPAllocate"
-msgstr ""
+msgstr "Frontend::Module###AdminITSMCIPAllocate"
 
 #: ../../content/index.rst:205
 msgid ""
 "Frontend module registration for the AdminITSMCIPAllocate configuration "
 "in the admin area."
 msgstr ""
+"Előtétprogram modul regisztráció az adminisztrációs területen lévő "
+"kritikusság ↔ hatás ↔ prioritás lefoglalás beállításhoz."
 
 #: ../../content/index.rst:208
 msgid "Frontend::Admin::ModuleRegistration::AdminOverview"
-msgstr ""
+msgstr "Frontend::Admin::ModuleRegistration::AdminOverview"
 
 #: ../../content/index.rst:211
 msgid "Frontend::NavigationModule###AdminITSMCIPAllocate"
-msgstr ""
+msgstr "Frontend::NavigationModule###AdminITSMCIPAllocate"
 
 #: ../../content/index.rst:212
 msgid "Admin area navigation for the agent interface."
-msgstr ""
+msgstr "Adminisztrációs terület navigáció az ügyintézői felülethez."
 
 #: ../../content/index.rst:215
 msgid "Frontend::Admin::ModuleRegistration::Loader"
-msgstr ""
+msgstr "Frontend::Admin::ModuleRegistration::Loader"
 
 #: ../../content/index.rst:218
 msgid "Loader::Module::AdminITSMCIPAllocate###003-ITSMCore"
-msgstr ""
+msgstr "Loader::Module::AdminITSMCIPAllocate###003-ITSMCore"
 
 #: ../../content/index.rst:219 ../../content/index.rst:304
 #: ../../content/index.rst:308 ../../content/index.rst:312
 #: ../../content/index.rst:316
 msgid "Loader module registration for the agent interface."
-msgstr ""
+msgstr "Betöltőmodul regisztráció az ügyintézői felülethez."
 
 #: ../../content/index.rst:222
 msgid "Frontend::Admin::ModuleRegistration::MainMenu"
-msgstr ""
+msgstr "Frontend::Admin::ModuleRegistration::MainMenu"
 
 #: ../../content/index.rst:225
 msgid "Frontend::Navigation###AdminITSMCIPAllocate###003-ITSMCore"
-msgstr ""
+msgstr "Frontend::Navigation###AdminITSMCIPAllocate###003-ITSMCore"
 
 #: ../../content/index.rst:226 ../../content/index.rst:323
 #: ../../content/index.rst:327
 msgid "Main menu item registration."
-msgstr ""
+msgstr "Főmenü elem regisztráció."
 
 #: ../../content/index.rst:229
 msgid "Frontend::Agent"
-msgstr ""
+msgstr "Frontend::Agent"
 
 #: ../../content/index.rst:232
 msgid "ITSM::Frontend::TextArea"
-msgstr ""
+msgstr "ITSM::Frontend::TextArea"
 
 #: ../../content/index.rst:233
 msgid "Width of ITSM textareas."
-msgstr ""
+msgstr "Az ITSM szövegdobozok szélessége."
 
 #: ../../content/index.rst:236
 msgid "Frontend::Agent::ITSMSLA::MenuModule"
-msgstr ""
+msgstr "Frontend::Agent::ITSMSLA::MenuModule"
 
 #: ../../content/index.rst:239
 msgid "ITSMSLA::Frontend::MenuModule###000-Back"
-msgstr ""
+msgstr "ITSMSLA::Frontend::MenuModule###000-Back"
 
 #: ../../content/index.rst:240
 msgid "Module to show the Back menu item in SLA menu."
-msgstr ""
+msgstr "Egy modul a Vissza menüpont megjelenítéséhez az SLA menüben."
 
 #: ../../content/index.rst:243
 msgid "ITSMSLA::Frontend::MenuModule###100-Print"
-msgstr ""
+msgstr "ITSMSLA::Frontend::MenuModule###100-Print"
 
 #: ../../content/index.rst:244
 msgid "Module to show the Print menu item in SLA menu."
-msgstr ""
+msgstr "Egy modul a Nyomtatás menüpont megjelenítéséhez az SLA menüben."
 
 #: ../../content/index.rst:247
 msgid "Frontend::Agent::ITSMService::MenuModule"
-msgstr ""
+msgstr "Frontend::Agent::ITSMService::MenuModule"
 
 #: ../../content/index.rst:250
 msgid "ITSMService::Frontend::MenuModule###000-Back"
-msgstr ""
+msgstr "ITSMService::Frontend::MenuModule###000-Back"
 
 #: ../../content/index.rst:251
 msgid "Module to show the Back menu item in service menu."
-msgstr ""
+msgstr "Egy modul a Vissza menüpont megjelenítéséhez a szolgáltatás menüben."
 
 #: ../../content/index.rst:254
 msgid "ITSMService::Frontend::MenuModule###100-Print"
-msgstr ""
+msgstr "ITSMService::Frontend::MenuModule###100-Print"
 
 #: ../../content/index.rst:255
 msgid "Module to show the Print menu item in service menu."
-msgstr ""
+msgstr "Egy modul a Nyomtatás menüpont megjelenítéséhez a szolgáltatás menüben."
 
 #: ../../content/index.rst:258
 msgid "ITSMService::Frontend::MenuModule###200-Link"
-msgstr ""
+msgstr "ITSMService::Frontend::MenuModule###200-Link"
 
 #: ../../content/index.rst:259
 msgid "Module to show the Link menu item in service menu."
 msgstr ""
+"Egy modul az Összekapcsolás menüpont megjelenítéséhez a szolgáltatás menüben."
 
 #: ../../content/index.rst:262
 msgid "Frontend::Agent::LinkObject"
-msgstr ""
+msgstr "Frontend::Agent::LinkObject"
 
 #: ../../content/index.rst:265
 msgid "LinkObject::ComplexTable::SettingsVisibility###Service"
-msgstr ""
+msgstr "LinkObject::ComplexTable::SettingsVisibility###Service"
 
 #: ../../content/index.rst:266
 msgid ""
@@ -585,10 +697,16 @@ msgid ""
 "Core.UI.Table.Sort.js, Core.Agent.TableFilters.js and "
 "Core.Agent.LinkObject.js."
 msgstr ""
+"Műveletek meghatározása, ahol egy beállítások gomb érhető el a kapcsolt "
+"objektumok felületi elemen (LinkObject::ViewMode = „összetett”). Ne feledje, "
+"hogy ezeknek a műveleteknek rendelkezniük kell a következő JS és CSS fájlok "
+"regisztrálásával: Core.AllocationList.css, Core.UI.AllocationList.js, "
+"Core.UI.Table.Sort.js, Core.Agent.TableFilters.js és "
+"Core.Agent.LinkObject.js."
 
 #: ../../content/index.rst:269
 msgid "LinkObject::ComplexTable###Service"
-msgstr ""
+msgstr "LinkObject::ComplexTable###Service"
 
 #: ../../content/index.rst:270
 msgid ""
@@ -597,150 +715,170 @@ msgid ""
 "allowed for DefaultColumns. Possible settings: 0 = Disabled, 1 = "
 "Available, 2 = Enabled by default."
 msgstr ""
+"Annak meghatározása, hogy mely oszlopok legyenek láthatók a kapcsolt "
+"szolgáltatások felületi elemen (LinkObject::ViewMode = „összetett”). "
+"Megjegyzés: csak szolgáltatás attribútumok engedélyezettek az "
+"alapértelmezett oszlopoknál. Lehetséges beállítások: 0 = letiltva, 1 = "
+"elérhető, 2 = alapértelmezetten engedélyezett."
 
 #: ../../content/index.rst:273
 msgid "Frontend::Agent::ModuleRegistration"
-msgstr ""
+msgstr "Frontend::Agent::ModuleRegistration"
 
 #: ../../content/index.rst:276
 msgid "Frontend::Module###AgentITSMService"
-msgstr ""
+msgstr "Frontend::Module###AgentITSMService"
 
 #: ../../content/index.rst:277
 msgid ""
 "Frontend module registration for the AgentITSMService object in the agent"
 " interface."
 msgstr ""
+"Előtétprogram modul regisztráció az ügyintézői felületen lévő szolgáltatás "
+"objektumhoz."
 
 #: ../../content/index.rst:280
 msgid "Frontend::Module###AgentITSMSLA"
-msgstr ""
+msgstr "Frontend::Module###AgentITSMSLA"
 
 #: ../../content/index.rst:281
 msgid ""
 "Frontend module registration for the AgentITSMSLA object in the agent "
 "interface."
 msgstr ""
+"Előtétprogram modul regisztráció az ügyintézői felületen lévő SLA "
+"objektumhoz."
 
 #: ../../content/index.rst:284
 msgid "Frontend::Module###AgentITSMServiceZoom"
-msgstr ""
+msgstr "Frontend::Module###AgentITSMServiceZoom"
 
 #: ../../content/index.rst:285
 msgid ""
 "Frontend module registration for the AgentITSMServiceZoom object in the "
 "agent interface."
 msgstr ""
+"Előtétprogram modul regisztráció az ügyintézői felületen lévő szolgáltatás "
+"nagyítás objektumhoz."
 
 #: ../../content/index.rst:288
 msgid "Frontend::Module###AgentITSMServicePrint"
-msgstr ""
+msgstr "Frontend::Module###AgentITSMServicePrint"
 
 #: ../../content/index.rst:289
 msgid ""
 "Frontend module registration for the AgentITSMServicePrint object in the "
 "agent interface."
 msgstr ""
+"Előtétprogram modul regisztráció az ügyintézői felületen lévő szolgáltatás "
+"nyomtatás objektumhoz."
 
 #: ../../content/index.rst:292
 msgid "Frontend::Module###AgentITSMSLAZoom"
-msgstr ""
+msgstr "Frontend::Module###AgentITSMSLAZoom"
 
 #: ../../content/index.rst:293
 msgid ""
 "Frontend module registration for the AgentITSMSLAZoom object in the agent"
 " interface."
 msgstr ""
+"Előtétprogram modul regisztráció az ügyintézői felületen lévő SLA nagyítás "
+"objektumhoz."
 
 #: ../../content/index.rst:296
 msgid "Frontend::Module###AgentITSMSLAPrint"
-msgstr ""
+msgstr "Frontend::Module###AgentITSMSLAPrint"
 
 #: ../../content/index.rst:297
 msgid ""
 "Frontend module registration for the AgentITSMSLAPrint object in the "
 "agent interface."
 msgstr ""
+"Előtétprogram modul regisztráció az ügyintézői felületen lévő SLA nyomtatás "
+"objektumhoz."
 
 #: ../../content/index.rst:300
 msgid "Frontend::Agent::ModuleRegistration::Loader"
-msgstr ""
+msgstr "Frontend::Agent::ModuleRegistration::Loader"
 
 #: ../../content/index.rst:303
 msgid "Loader::Module::AgentITSMService###003-ITSMService"
-msgstr ""
+msgstr "Loader::Module::AgentITSMService###003-ITSMService"
 
 #: ../../content/index.rst:307
 msgid "Loader::Module::AgentITSMSLA###003-ITSMService"
-msgstr ""
+msgstr "Loader::Module::AgentITSMSLA###003-ITSMService"
 
 #: ../../content/index.rst:311
 msgid "Loader::Module::AgentITSMServiceZoom###003-ITSMService"
-msgstr ""
+msgstr "Loader::Module::AgentITSMServiceZoom###003-ITSMService"
 
 #: ../../content/index.rst:315
 msgid "Loader::Module::AgentITSMSLAZoom###003-ITSMService"
-msgstr ""
+msgstr "Loader::Module::AgentITSMSLAZoom###003-ITSMService"
 
 #: ../../content/index.rst:319
 msgid "Frontend::Agent::ModuleRegistration::MainMenu"
-msgstr ""
+msgstr "Frontend::Agent::ModuleRegistration::MainMenu"
 
 #: ../../content/index.rst:322
 msgid "Frontend::Navigation###AgentITSMService###003-ITSMService"
-msgstr ""
+msgstr "Frontend::Navigation###AgentITSMService###003-ITSMService"
 
 #: ../../content/index.rst:326
 msgid "Frontend::Navigation###AgentITSMSLA###003-ITSMService"
-msgstr ""
+msgstr "Frontend::Navigation###AgentITSMSLA###003-ITSMService"
 
 #: ../../content/index.rst:330
 msgid "Frontend::Base::Loader"
-msgstr ""
+msgstr "Frontend::Base::Loader"
 
 #: ../../content/index.rst:333
 msgid "Loader::Agent::CommonCSS###100-ITSM"
-msgstr ""
+msgstr "Loader::Agent::CommonCSS###100-ITSM"
 
 #: ../../content/index.rst:334
 msgid "List of CSS files to always be loaded for the agent interface."
 msgstr ""
+"CSS-fájlok listája, amelyek mindig betöltődnek az ügyintézői felületnél."
 
 #: ../../content/index.rst:337
 msgid "Loader::Agent::CommonJS###100-ITSM"
-msgstr ""
+msgstr "Loader::Agent::CommonJS###100-ITSM"
 
 #: ../../content/index.rst:338
 msgid "List of JS files to always be loaded for the agent interface."
 msgstr ""
+"JavaScript-fájlok listája, amelyek mindig betöltődnek az ügyintézői "
+"felületnél."
 
 #: ../../content/index.rst:341
 msgid "About"
-msgstr ""
+msgstr "Névjegy"
 
 #: ../../content/index.rst:344
 msgid "Contact"
-msgstr ""
+msgstr "Kapcsolat"
 
 #: ../../content/index.rst:345
 msgid "Rother OSS GmbH"
-msgstr ""
+msgstr "Rother OSS GmbH"
 
 #: ../../content/index.rst:346
 msgid "Email: hello@otobo.de"
-msgstr ""
+msgstr "E-mail: hello@otobo.de"
 
 #: ../../content/index.rst:347
 msgid "Web: https://otobo.de"
-msgstr ""
+msgstr "Web: https://otobo.de"
 
 #: ../../content/index.rst:350
 msgid "Version"
-msgstr ""
+msgstr "Verzió"
 
 #: ../../content/index.rst:351
 msgid ""
 "Author: |doc-vendor| / Version: |doc-version| / Date of release: |doc-"
 "datestamp|"
 msgstr ""
-
+"Szerző: |doc-vendor| / Verzió: |doc-version| / Kiadás dátuma: |doc-datestamp|"
