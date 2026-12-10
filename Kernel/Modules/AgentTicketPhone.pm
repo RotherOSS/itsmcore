@@ -4,7 +4,7 @@
 # Copyright (C) 2001-2020 OTRS AG, https://otrs.com/
 # Copyright (C) 2019-2026 Rother OSS GmbH, https://otobo.io/
 # --
-# $origin: otobo - e7db20e197a0877086d2712143af8b894c117987 - Kernel/Modules/AgentTicketPhone.pm
+# $origin: otobo - 5adabc96db53783e717c6c02abd3cf9b5e31f55f - Kernel/Modules/AgentTicketPhone.pm
 # --
 # This program is free software: you can redistribute it and/or modify it under
 # the terms of the GNU General Public License as published by the Free Software
@@ -27,7 +27,7 @@ use warnings;
 use Mail::Address ();
 
 # OTOBO modules
-use Kernel::System::VariableCheck qw(:all);
+use Kernel::System::VariableCheck qw(IsHashRefWithData IsPositiveInteger IsStringWithData);
 use Kernel::Language              qw(Translatable);
 
 our $ObjectManagerDisabled = 1;
@@ -746,6 +746,18 @@ sub Run {
             next DYNAMICFIELD if !IsHashRefWithData( $DynamicFieldConfig->{Config} );
             next DYNAMICFIELD if !$DynamicFieldConfig->{Name};
 
+            # historically, EditFieldRender performed a call to EditFieldValueGet
+            # this has been removed, therefore do not override a potential frontend value
+            if ( defined $GetParam{DynamicField}{ 'DynamicField_' . $DynamicFieldConfig->{Name} } && !$DynamicFieldConfig->{Readonly} ) {
+                my $IsFilled = $DynamicFieldBackendObject->ValueIsDifferent(
+                    DynamicFieldConfig => $DynamicFieldConfig,
+                    Value1             => $GetParam{DynamicField}{ 'DynamicField_' . $DynamicFieldConfig->{Name} },
+                    Value2             => undef,
+                );
+
+                next DYNAMICFIELD if $IsFilled;
+            }
+
             # to store dynamic field value from database (or undefined)
             my $Value;
 
@@ -779,20 +791,26 @@ sub Run {
             }
 
             $GetParam{DynamicField}{ 'DynamicField_' . $DynamicFieldConfig->{Name} } = $Value;
+        }
 
-            # pre-filling cache for reference field - necessary for ACL calculation of lens fields
-            my $IsReferenceField = $DynamicFieldBackendObject->HasBehavior(
-                Behavior           => 'IsReferenceField',
+        # validate values and set form cache for reference fields
+        DYNAMICFIELD:
+        for my $DynamicFieldConfig ( values $Self->{DynamicField}->%* ) {
+            next DYNAMICFIELD unless IsHashRefWithData($DynamicFieldConfig);
+            next DYNAMICFIELD unless $GetParam{DynamicField}{"DynamicField_$DynamicFieldConfig->{Name}"};
+
+            $GetParam{DynamicField}{"DynamicField_$DynamicFieldConfig->{Name}"} = $DynamicFieldBackendObject->FormCacheInitialize(
                 DynamicFieldConfig => $DynamicFieldConfig,
-            );
-
-            next DYNAMICFIELD unless $IsReferenceField;
-
-            $Kernel::OM->Get('Kernel::System::Web::FormCache')->SetFormData(
-                LayoutObject => $LayoutObject,
-                FormID       => $Self->{FormID},
-                Key          => 'PossibleValues_DynamicField_' . $DynamicFieldConfig->{Name},
-                Value        => $GetParam{DynamicField}{"DynamicField_$DynamicFieldConfig->{Name}"},
+                FormID             => $Self->{FormID},
+                ParamObject        => $ParamObject,
+                LayoutObject       => $LayoutObject,
+                Value              => $GetParam{DynamicField}{"DynamicField_$DynamicFieldConfig->{Name}"},
+                Object             => {
+                    %GetParam,
+                    $GetParam{DynamicField}->%*,
+                    CustomerUserID => $SplitTicketData{CustomerUserID} || '',
+                },
+                UserID => $Self->{UserID},
             );
         }
 

@@ -4,7 +4,7 @@
 # Copyright (C) 2001-2020 OTRS AG, https://otrs.com/
 # Copyright (C) 2019-2026 Rother OSS GmbH, https://otobo.io/
 # --
-# $origin: otobo - c532e96e95ff56ae62fb4f10d507b494da29aeaf - Kernel/Modules/CustomerTicketProcess.pm
+# $origin: otobo - 5adabc96db53783e717c6c02abd3cf9b5e31f55f - Kernel/Modules/CustomerTicketProcess.pm
 # --
 # This program is free software: you can redistribute it and/or modify it under
 # the terms of the GNU General Public License as published by the Free Software
@@ -29,7 +29,7 @@ use List::Util qw(any);
 # CPAN modules
 
 # OTOBO modules
-use Kernel::System::VariableCheck qw(:all);
+use Kernel::System::VariableCheck qw(IsArrayRefWithData IsHashRefWithData);
 use Kernel::Language              qw(Translatable);
 
 our $ObjectManagerDisabled = 1;
@@ -1075,14 +1075,11 @@ sub _GetParam {
         $DynamicFieldConfig->{ProcessSuffix} = $Self->{IDSuffix};
 
         # Get DynamicField Values
-        $GetParam{ 'DynamicField_' . $DynamicFieldName } = $DynamicFieldBackendObject->EditFieldValueGet(
+        $GetParam{DynamicField}{ 'DynamicField_' . $DynamicFieldName } = $DynamicFieldBackendObject->EditFieldValueGet(
             DynamicFieldConfig => $DynamicFieldConfig,
             ParamObject        => $ParamObject,
             LayoutObject       => $LayoutObject,
         );
-
-        # ACLCompat
-        $GetParam{DynamicField}{ 'DynamicField_' . $DynamicFieldName } = $GetParam{ 'DynamicField_' . $DynamicFieldName };
     }
 
     return \%GetParam;
@@ -1345,7 +1342,7 @@ sub _OutputActivityDialog {
 
             DYNAMICFIELD:
             for my $Name ( keys $Self->{DynamicField}->%* ) {
-                $Param{GetParam}{ 'DynamicField_' . $Name } = $Ticket{ 'DynamicField_' . $Name };
+                $Param{GetParam}{DynamicField}{ 'DynamicField_' . $Name } = $Ticket{ 'DynamicField_' . $Name };
             }
         }
 
@@ -1393,22 +1390,26 @@ sub _OutputActivityDialog {
         # build hash of field configs without suffix attached to name
         my %FieldConfigsPlain = map { $_ => { $Self->{DynamicField}{$_}->%*, Name => $_ } } keys $Self->{DynamicField}->%*;
 
-        # pre-filling cache for reference field - necessary for ACL calculation of lens fields
+        # validate values and set form cache for reference fields
         DYNAMICFIELDNAME:
         for my $DynamicFieldName ( keys $Self->{DynamicField}->%* ) {
             my $DynamicFieldConfig = $Self->{DynamicField}{$DynamicFieldName};
-            my $IsReferenceField   = $DynamicFieldBackendObject->HasBehavior(
-                Behavior           => 'IsReferenceField',
+
+            next DYNAMICFIELDNAME unless IsHashRefWithData($DynamicFieldConfig);
+            next DYNAMICFIELDNAME unless $Param{GetParam}{DynamicField}{"DynamicField_$DynamicFieldName"};
+
+            $Param{GetParam}{DynamicField}{"DynamicField_$DynamicFieldName"} = $DynamicFieldBackendObject->FormCacheInitialize(
                 DynamicFieldConfig => $DynamicFieldConfig,
-            );
-
-            next DYNAMICFIELDNAME unless $IsReferenceField;
-
-            $Kernel::OM->Get('Kernel::System::Web::FormCache')->SetFormData(
-                LayoutObject => $LayoutObject,
-                FormID       => $Self->{FormID},
-                Key          => 'PossibleValues_DynamicField_' . $DynamicFieldConfig->{Name},
-                Value        => $Param{GetParam}{DynamicField}{"DynamicField_$DynamicFieldName"},
+                FormID             => $Self->{FormID},
+                ParamObject        => $Kernel::OM->Get('Kernel::System::Web::Request'),
+                LayoutObject       => $LayoutObject,
+                Value              => $Param{GetParam}{DynamicField}{"DynamicField_$DynamicFieldName"},
+                Object             => {
+                    $Param{GetParam}->%*,
+                    $Param{GetParam}{DynamicField}->%*,
+                    CustomerUserID => $Self->{UserID},
+                },
+                CustomerUserID => $Self->{UserID},
             );
         }
 
@@ -1474,7 +1475,7 @@ sub _OutputActivityDialog {
     # some fields should be skipped for the customer interface
     my $SkipFields = [ 'Owner', 'Responsible', 'Lock', 'PendingTime', 'CustomerID' ];
 
-    my %DynamicFieldValues = map { ( 'DynamicField_' . $_ => $Param{GetParam}->{ 'DynamicField_' . $_ } ) } keys $Self->{DynamicField}->%*;
+    my %DynamicFieldValues = map { ( 'DynamicField_' . $_ => $Param{GetParam}{DynamicField}{ 'DynamicField_' . $_ } ) } keys $Self->{DynamicField}->%*;
 
     # Loop through ActivityDialogFields and render their output
     DIALOGFIELD:
@@ -1541,7 +1542,7 @@ sub _OutputActivityDialog {
             my $Response         = $Self->_RenderDynamicField(
                 ActivityDialogField => $ActivityDialog->{Fields}{$CurrentField},
                 FieldName           => $DynamicFieldName,
-                Value               => $Param{GetParam}{ 'DynamicField_' . $DynamicFieldName },
+                Value               => $Param{GetParam}{DynamicField}{ 'DynamicField_' . $DynamicFieldName },
                 DescriptionShort    => $ActivityDialog->{Fields}{$CurrentField}{DescriptionShort},
                 DescriptionLong     => $ActivityDialog->{Fields}{$CurrentField}{DescriptionLong},
                 Ticket              => \%Ticket        || {},
