@@ -2,7 +2,9 @@
 # OTOBO is a web-based ticketing system for service organisations.
 # --
 # Copyright (C) 2001-2020 OTRS AG, https://otrs.com/
-# Copyright (C) 2019-2021 Rother OSS GmbH, https://otobo.de/
+# Copyright (C) 2019-2026 Rother OSS GmbH, https://otobo.io/
+# --
+# $origin: otobo - ff9e297baf287e16071d3ac6ad7f6c13f11ac7fa - scripts/test/GenericInterface/Operation/Ticket/TicketCreateIncludeTicketData.t
 # --
 # This program is free software: you can redistribute it and/or modify it under
 # the terms of the GNU General Public License as published by the Free Software
@@ -13,14 +15,13 @@
 # You should have received a copy of the GNU General Public License
 # along with this program. If not, see <https://www.gnu.org/licenses/>.
 # --
-# This software comes with ABSOLUTELY NO WARRANTY. For details, see
-# the enclosed file COPYING for license information (GPL). If you
-# did not receive this file, see https://www.gnu.org/licenses/gpl-3.0.txt.
-# --
 
 use strict;
 use warnings;
 use utf8;
+
+# Set up the test driver $Self when we are running as a standalone script.
+use Kernel::System::UnitTest::RegisterDriver;
 
 use vars (qw($Self));
 
@@ -238,13 +239,13 @@ my %SLATypeName2ID = reverse %{$SLATypeList};
 my $ServiceID = $ServiceObject->ServiceAdd(
     Name => 'TestService' . $RandomID,
 
-    # ---
+# ---
     # ITSMCore
-    # ---
+# ---
     TypeID      => $ServiceTypeName2ID{Training},
     Criticality => '3 normal',
 
-    # ---
+# ---
     ValidID => 1,
     UserID  => 1,
 );
@@ -282,12 +283,12 @@ my $SLAID = $SLAObject->SLAAdd(
     Name       => 'TestSLA' . $RandomID,
     ServiceIDs => [$ServiceID],
 
-    # ---
+# ---
     # ITSMCore
-    # ---
+# ---
     TypeID => $SLATypeName2ID{Other},
 
-    # ---
+# ---
     ValidID => 1,
     UserID  => 1,
 );
@@ -462,7 +463,7 @@ my $RemoteSystem =
     . $Host
     . '/'
     . $ConfigObject->Get('ScriptAlias')
-    . '/nph-genericinterface.pl/WebserviceID/'
+    . 'nph-genericinterface.pl/WebserviceID/'
     . $WebserviceID;
 
 my $WebserviceConfig = {
@@ -597,7 +598,7 @@ my @Tests        = (
                 SenderTypeID                    => 1,
                 IsVisibleForCustomer            => 1,
                 CommunicationChannel            => 'Email',
-                From                            => 'enjoy@otobo.com',
+                From                            => 'hello@otobo.org',
                 ContentType                     => 'text/plain; charset=UTF8',
                 HistoryType                     => 'NewTicket',
                 HistoryComment                  => '% % ',
@@ -931,7 +932,7 @@ for my $QueueData (@Queues) {
 
 # delete group
 $Success = $DBObject->Do(
-    SQL => "DELETE FROM groups WHERE id = $GroupID",
+    SQL => "DELETE FROM groups_table WHERE id = $GroupID",
 );
 $Self->True(
     $Success,
@@ -1012,4 +1013,4 @@ $Self->True(
 # cleanup cache
 $Kernel::OM->Get('Kernel::System::Cache')->CleanUp();
 
-1;
+$Self->DoneTesting();

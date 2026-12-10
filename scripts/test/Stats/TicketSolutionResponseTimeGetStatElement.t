@@ -2,7 +2,9 @@
 # OTOBO is a web-based ticketing system for service organisations.
 # --
 # Copyright (C) 2001-2020 OTRS AG, https://otrs.com/
-# Copyright (C) 2019-2021 Rother OSS GmbH, https://otobo.de/
+# Copyright (C) 2019-2026 Rother OSS GmbH, https://otobo.io/
+# --
+# $origin: otobo - ff9e297baf287e16071d3ac6ad7f6c13f11ac7fa - scripts/test/Stats/TicketSolutionResponseTimeGetStatElement.t
 # --
 # This program is free software: you can redistribute it and/or modify it under
 # the terms of the GNU General Public License as published by the Free Software
@@ -13,14 +15,14 @@
 # You should have received a copy of the GNU General Public License
 # along with this program. If not, see <https://www.gnu.org/licenses/>.
 # --
-# This software comes with ABSOLUTELY NO WARRANTY. For details, see
-# the enclosed file COPYING for license information (GPL). If you
-# did not receive this file, see https://www.gnu.org/licenses/gpl-3.0.txt.
-# --
 
 use strict;
 use warnings;
 use utf8;
+
+# Set up the test driver $Self when we are running as a standalone script.
+use Kernel::System::UnitTest::MockTime qw(:all);
+use Kernel::System::UnitTest::RegisterDriver;
 
 use vars (qw($Self));
 
@@ -83,7 +85,7 @@ $Helper->ConfigSettingChange(
 );
 
 # Set fixed time.
-$Helper->FixedTimeSet();
+FixedTimeSet();
 
 my $RandomID = $Helper->GetRandomNumber();
 
@@ -118,13 +120,13 @@ $Self->True(
 my $ServiceID = $ServiceObject->ServiceAdd(
     Name => "TestService - " . $Helper->GetRandomID(),
 
-    # ---
+# ---
     # ITSMCore
-    # ---
+# ---
     TypeID      => $ServiceTypeName2ID{Training},
     Criticality => '3 normal',
 
-    # ---
+# ---
     ValidID => 1,
     UserID  => 1,
 );
@@ -146,12 +148,12 @@ my $SLAID = $Kernel::OM->Get('Kernel::System::SLA')->SLAAdd(
     Name       => "TestSLA - " . $Helper->GetRandomID(),
     ServiceIDs => [$ServiceID],
 
-    # ---
+# ---
     # ITSMCore
-    # ---
+# ---
     TypeID => $SLATypeName2ID{Other},
 
-    # ---
+# ---
     FirstResponseTime   => 5,
     FirstResponseNotify => 60,
     UpdateTime          => 10,
@@ -200,7 +202,7 @@ for my $Item ( 1 .. 6 ) {
         UserID             => 1,
     );
 
-    $Helper->FixedTimeAddSeconds( 2 * $Item * 60 );
+    FixedTimeAddSeconds( 2 * $Item * 60 );
 
     my $Success = $TicketObject->TicketStateSet(
         StateID            => 4,
@@ -231,7 +233,7 @@ for my $Item ( 1 .. 6 ) {
     );
     $Self->True( $ArticleID, "ArticleCreate() Created article $ArticleID" );
 
-    $Helper->FixedTimeAddSeconds( $Item * 60 );
+    FixedTimeAddSeconds( $Item * 60 );
 
     # Close all ticket's except the last one.
     if ( $Item != 6 ) {
@@ -354,4 +356,4 @@ for my $Test (@Tests) {
 # Cleanup cache.
 $Kernel::OM->Get('Kernel::System::Cache')->CleanUp();
 
-1;
+$Self->DoneTesting();

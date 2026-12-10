@@ -2,7 +2,9 @@
 # OTOBO is a web-based ticketing system for service organisations.
 # --
 # Copyright (C) 2001-2020 OTRS AG, https://otrs.com/
-# Copyright (C) 2019-2021 Rother OSS GmbH, https://otobo.de/
+# Copyright (C) 2019-2026 Rother OSS GmbH, https://otobo.io/
+# --
+# $origin: otobo - 383ed27413dcb95eca5d42ccf67f79233aa34e0c - scripts/test/Selenium/Agent/AgentStatistics/Import.t
 # --
 # This program is free software: you can redistribute it and/or modify it under
 # the terms of the GNU General Public License as published by the Free Software
@@ -13,18 +15,24 @@
 # You should have received a copy of the GNU General Public License
 # along with this program. If not, see <https://www.gnu.org/licenses/>.
 # --
-# This software comes with ABSOLUTELY NO WARRANTY. For details, see
-# the enclosed file COPYING for license information (GPL). If you
-# did not receive this file, see https://www.gnu.org/licenses/gpl-3.0.txt.
-# --
 
 use strict;
 use warnings;
+use v5.24;
 use utf8;
 
-use vars (qw($Self));
+# core modules
 
-my $Selenium = $Kernel::OM->Get('Kernel::System::UnitTest::Selenium');
+# CPAN modules
+use Test2::V0;
+
+# OTOBO modules
+use Kernel::System::UnitTest::RegisterDriver;    # Set up $Self and $Kernel::OM
+use Kernel::System::UnitTest::Selenium;
+
+our $Self;
+
+my $Selenium = Kernel::System::UnitTest::Selenium->new( LogExecuteCommandActive => 1 );
 
 $Selenium->RunTest(
     sub {
@@ -60,7 +68,6 @@ $Selenium->RunTest(
 
         # Add Services.
         my @ServiceIDs;
-        my %ServicesNameToID;
         SERVICE:
         for my $Service ( @{ $Config->{Services} } ) {
 
@@ -70,13 +77,13 @@ $Selenium->RunTest(
             my $ServiceID = $ServiceObject->ServiceAdd(
                 %{$Service},
 
-                # ---
+# ---
                 # ITSMCore
-                # ---
+# ---
                 TypeID      => 1,
                 Criticality => '3 normal',
 
-                # ---
+# ---
                 ValidID => 1,
                 UserID  => 1,
             );
@@ -108,12 +115,12 @@ $Selenium->RunTest(
             my $SLAID = $SLAObject->SLAAdd(
                 %{$SLA},
 
-                # ---
+# ---
                 # ITSMCore
-                # ---
+# ---
                 TypeID => 1,
 
-                # ---
+# ---
                 ValidID => 1,
                 UserID  => 1,
             );
@@ -184,9 +191,9 @@ $Selenium->RunTest(
 
         # Check for imported values on test stat.
         for my $StatsValue ( sort keys %StatsValues ) {
-            $Self->True(
+            ok(
                 index( $Selenium->get_page_source(), $StatsValues{$StatsValue} ) > -1,
-                "Expexted param $StatsValue for imported stat is founded - $StatsValues{$StatsValue}"
+                "expected param $StatsValue for imported stat is found - $StatsValues{$StatsValue}"
             );
         }
 
@@ -213,7 +220,8 @@ $Selenium->RunTest(
         );
 
         # Go to imported stat to run it.
-        $Selenium->find_element("//a[contains(\@href, \'AgentStatistics;Subaction=Edit;StatID=$StatsIDLast\' )]")->VerifiedClick();
+        $Selenium->find_element("//a[contains(\@href, \'AgentStatistics;Subaction=Edit;StatID=$StatsIDLast\' )]")
+            ->VerifiedClick();
 
         # Change preview format to Print.
         $Selenium->find_element("//button[contains(\@data-format, \'Print')]")->click();
@@ -264,10 +272,7 @@ $Selenium->RunTest(
             Element => '#EditDialog select',
             Value   => 'XAxisServiceIDs',
         );
-        $Selenium->find_element( "#DialogButton1", 'css' )->click();
-        $Selenium->WaitFor( JavaScript => "return !\$('.Dialog.Modal').length;" );
-
-        sleep 1;
+        $Selenium->find_element( "#DialogButton1", 'css' )->VerifiedClick();
 
         # Check Y-axis configuration dialog.
         $Selenium->find_element( ".EditYAxis", 'css' )->click();
@@ -280,12 +285,12 @@ $Selenium->RunTest(
             Element => '#EditDialog select',
             Value   => 'YAxisSLAIDs',
         );
-        $Selenium->find_element( "#DialogButton1", 'css' )->click();
-        $Selenium->WaitFor( JavaScript => "return !\$('.Dialog.Modal').length;" );
+        $Selenium->find_element( "#DialogButton1", 'css' )->VerifiedClick();
 
         # Check Restrictions configuration dialog.
-        $Selenium->find_element( ".EditRestrictions", 'css' )->click();
+        $Selenium->find_element("//span[contains(.,\'Filter\')]")->click();
         $Selenium->WaitFor( JavaScript => "return \$('.Dialog.Modal').length;" );
+        $Selenium->WaitFor( JavaScript => "return \$('#EditDialog select').length;" );
 
         $Selenium->InputFieldValueSet(
             Element => '#EditDialog select',
@@ -300,8 +305,7 @@ $Selenium->RunTest(
             Element => '#EditDialog #RestrictionsQueueIDs',
             Value   => 3,
         );
-        $Selenium->find_element( "#DialogButton1", 'css' )->click();
-        $Selenium->WaitFor( JavaScript => "return !\$('.Dialog.Modal').length;" );
+        $Selenium->find_element( "#DialogButton1", 'css' )->VerifiedClick();
 
         # Save and finish edit.
         $Selenium->find_element("//button[\@name='SaveAndFinish'][\@type='submit']")->VerifiedClick();
@@ -381,4 +385,4 @@ $Selenium->RunTest(
     }
 );
 
-1;
+done_testing();

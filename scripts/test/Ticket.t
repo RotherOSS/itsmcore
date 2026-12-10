@@ -2,7 +2,9 @@
 # OTOBO is a web-based ticketing system for service organisations.
 # --
 # Copyright (C) 2001-2020 OTRS AG, https://otrs.com/
-# Copyright (C) 2019-2021 Rother OSS GmbH, https://otobo.de/
+# Copyright (C) 2019-2026 Rother OSS GmbH, https://otobo.io/
+# --
+# $origin: otobo - ff9e297baf287e16071d3ac6ad7f6c13f11ac7fa - scripts/test/Ticket.t
 # --
 # This program is free software: you can redistribute it and/or modify it under
 # the terms of the GNU General Public License as published by the Free Software
@@ -13,14 +15,14 @@
 # You should have received a copy of the GNU General Public License
 # along with this program. If not, see <https://www.gnu.org/licenses/>.
 # --
-# This software comes with ABSOLUTELY NO WARRANTY. For details, see
-# the enclosed file COPYING for license information (GPL). If you
-# did not receive this file, see https://www.gnu.org/licenses/gpl-3.0.txt.
-# --
 
 use strict;
 use warnings;
 use utf8;
+
+# Set up the test driver $Self when we are running as a standalone script.
+use Kernel::System::UnitTest::MockTime qw(:all);
+use Kernel::System::UnitTest::RegisterDriver;
 
 use vars (qw($Self));
 
@@ -46,7 +48,7 @@ $Kernel::OM->ObjectParamAdd(
 my $Helper = $Kernel::OM->Get('Kernel::System::UnitTest::Helper');
 
 # set fixed time
-$Helper->FixedTimeSet();
+FixedTimeSet();
 
 my $TicketID = $TicketObject->TicketCreate(
     Title        => 'Some Ticket_Title',
@@ -55,7 +57,7 @@ my $TicketID = $TicketObject->TicketCreate(
     Priority     => '3 normal',
     State        => 'closed successful',
     CustomerNo   => '123465',
-    CustomerUser => 'unittest@otobo.com',
+    CustomerUser => 'unittest@otobo.org',
     OwnerID      => 1,
     UserID       => 1,
 );
@@ -152,7 +154,7 @@ my $TicketIDCreatedBy = $TicketObject->TicketCreate(
     Priority     => '3 normal',
     State        => 'closed successful',
     CustomerNo   => '123465',
-    CustomerUser => 'unittest@otobo.com',
+    CustomerUser => 'unittest@otobo.org',
     OwnerID      => 1,
     UserID       => $TestUserID,
 );
@@ -207,7 +209,7 @@ my $ArticleID = $ArticleBackendObject->ArticleCreate(
     TicketID             => $TicketID,
     SenderType           => 'agent',
     IsVisibleForCustomer => 0,
-    From =>
+    From                 =>
         'Some Agent Some Agent Some Agent Some Agent Some Agent Some Agent Some Agent Some Agent Some Agent Some Agent Some Agent <email@example.com>',
     To =>
         'Some Customer A Some Customer A Some Customer A Some Customer A Some Customer A Some Customer A  Some Customer ASome Customer A Some Customer A <customer-a@example.com>',
@@ -370,7 +372,7 @@ my $ErrorOutput = '';
 
 {
     local *STDERR;
-    open STDERR, ">>", \$ErrorOutput;
+    open STDERR, '>>', \$ErrorOutput;    ## no critic qw(OTOBO::ProhibitOpen)
 
     %TicketIDs = $TicketObject->TicketSearch(
         TicketID => [],
@@ -511,9 +513,9 @@ $Self->True(
 %TicketIDs = $TicketObject->TicketSearch(
     Result            => 'HASH',
     Limit             => 100,
-    TicketNumber      => [ $Ticket{TicketNumber}, 'ABC' ],
-    Title             => [ $Ticket{Title}, '123' ],
-    CustomerID        => [ $Ticket{CustomerID}, '1213421' ],
+    TicketNumber      => [ $Ticket{TicketNumber},   'ABC' ],
+    Title             => [ $Ticket{Title},          '123' ],
+    CustomerID        => [ $Ticket{CustomerID},     '1213421' ],
     CustomerUserLogin => [ $Ticket{CustomerUserID}, 'iadasd' ],
     UserID            => 1,
     Permission        => 'rw',
@@ -752,7 +754,7 @@ my %TicketData = $TicketObject->TicketGet(
 my $ChangeTime = $TicketData{Changed};
 
 # wait 5 seconds
-$Helper->FixedTimeAddSeconds(5);
+FixedTimeAddSeconds(5);
 
 my $TicketTitle = $TicketObject->TicketTitleUpdate(
     Title => 'Very long title 01234567890123456789012345678901234567890123456789'
@@ -808,7 +810,7 @@ $Self->Is(
 $ChangeTime = $TicketData{Changed};
 
 # wait 5 seconds
-$Helper->FixedTimeAddSeconds(5);
+FixedTimeAddSeconds(5);
 
 # set unlock timeout
 my $UnlockTimeout = $TicketObject->TicketUnlockTimeoutUpdate(
@@ -842,7 +844,7 @@ $ChangeTime = $TicketData{Changed};
 my $CurrentQueueID = $TicketData{QueueID};
 
 # wait 5 seconds
-$Helper->FixedTimeAddSeconds(5);
+FixedTimeAddSeconds(5);
 
 my $NewQueue = $CurrentQueueID != 1 ? 1 : 2;
 
@@ -885,7 +887,7 @@ $ChangeTime = $TicketData{Changed};
 my $CurrentTicketType = $TicketData{TypeID};
 
 # wait 5 seconds
-$Helper->FixedTimeAddSeconds(5);
+FixedTimeAddSeconds(5);
 
 # create a test type
 my $TypeID = $TypeObject->TypeAdd(
@@ -962,18 +964,18 @@ my $ServiceID = $ServiceObject->ServiceAdd(
     ValidID => 1,
     Comment => 'Unit Test Comment',
 
-    # ---
+# ---
     # ITSMCore
-    # ---
+# ---
     TypeID      => $ServiceTypeName2ID{Training},
     Criticality => '3 normal',
 
-    # ---
+# ---
     UserID => 1,
 );
 
 # wait 1 seconds
-$Helper->FixedTimeAddSeconds(1);
+FixedTimeAddSeconds(1);
 
 # set type
 my $TicketServiceSet = $TicketObject->TicketServiceSet(
@@ -1012,7 +1014,7 @@ $ServiceObject->ServiceUpdate(
 $ChangeTime = $TicketData{Changed};
 
 # wait 5 seconds
-$Helper->FixedTimeAddSeconds(5);
+FixedTimeAddSeconds(5);
 
 my $TicketEscalationIndexBuild = $TicketObject->TicketEscalationIndexBuild(
     TicketID => $TicketID,
@@ -1030,8 +1032,8 @@ $Self->True(
     UserID   => 1,
 );
 
-# compare current change_time with old one
-$Self->IsNot(
+# compare current change_time with old one, the change time should stay the same
+$Self->Is(
     $ChangeTime,
     $TicketData{Changed},
     'Change_time updated in TicketEscalationIndexBuild()',
@@ -1046,17 +1048,17 @@ my $SLAID = $SLAObject->SLAAdd(
     ValidID => 1,
     Comment => 'Unit Test Comment',
 
-    # ---
+# ---
     # ITSMCore
-    # ---
+# ---
     TypeID => $SLATypeName2ID{Other},
 
-    # ---
+# ---
     UserID => 1,
 );
 
 # wait 5 seconds
-$Helper->FixedTimeAddSeconds(5);
+FixedTimeAddSeconds(5);
 
 # set SLA
 my $TicketSLASet = $TicketObject->TicketSLASet(
@@ -1405,8 +1407,7 @@ $Self->Is(
     $Ticket2{Title},
     'Very long title 01234567890123456789012345678901234567890123456789'
         . '0123456789012345678901234567890123456789012345678901234567890123456789'
-        . '0123456789012345678901234567890123456789012345678901234567890123456789'
-        . '0123456789012345678901234567890123456789',
+        . '0123456789012345678901234567890123456789012345678901234',
     'TicketGet() (Title)',
 );
 $Self->Is(
@@ -1601,7 +1602,7 @@ my $TicketIDSortOrder1 = $TicketObject->TicketCreate(
     Priority     => '3 normal',
     State        => 'new',
     CustomerNo   => $CustomerNo,
-    CustomerUser => 'unittest@otobo.com',
+    CustomerUser => 'unittest@otobo.org',
     OwnerID      => 1,
     UserID       => 1,
 );
@@ -1612,7 +1613,7 @@ my %TicketCreated = $TicketObject->TicketGet(
 );
 
 # wait 2 seconds
-$Helper->FixedTimeAddSeconds(2);
+FixedTimeAddSeconds(2);
 
 my $TicketIDSortOrder2 = $TicketObject->TicketCreate(
     Title        => 'Some Ticket_Title - ticket sort/order by tests2',
@@ -1621,13 +1622,13 @@ my $TicketIDSortOrder2 = $TicketObject->TicketCreate(
     Priority     => '3 normal',
     State        => 'new',
     CustomerNo   => $CustomerNo,
-    CustomerUser => 'unittest@otobo.com',
+    CustomerUser => 'unittest@otobo.org',
     OwnerID      => 1,
     UserID       => 1,
 );
 
 # wait 2 seconds
-$Helper->FixedTimeAddSeconds(2);
+FixedTimeAddSeconds(2);
 
 my $Success = $TicketObject->TicketStateSet(
     State    => 'open',
@@ -1653,8 +1654,8 @@ my @TicketIDsSortOrder = $TicketObject->TicketSearch(
     Title        => '%sort/order by test%',
     Queues       => ['Raw'],
     CustomerID   => $CustomerNo,
-    CustomerUser => 'unittest@otobo.com',
-    OrderBy      => [ 'Down', 'Up' ],
+    CustomerUser => 'unittest@otobo.org',
+    OrderBy      => [ 'Down',     'Up' ],
     SortBy       => [ 'Priority', 'Age' ],
     UserID       => 1,
     Limit        => 1,
@@ -1672,8 +1673,8 @@ $Self->Is(
     Title        => '%sort/order by test%',
     Queues       => ['Raw'],
     CustomerID   => $CustomerNo,
-    CustomerUser => 'unittest@otobo.com',
-    OrderBy      => [ 'Down', 'Down' ],
+    CustomerUser => 'unittest@otobo.org',
+    OrderBy      => [ 'Down',     'Down' ],
     SortBy       => [ 'Priority', 'Age' ],
     UserID       => 1,
     Limit        => 1,
@@ -1690,7 +1691,7 @@ $Self->Is(
     Title        => '%sort/order by test%',
     Queues       => ['Raw'],
     CustomerID   => $CustomerNo,
-    CustomerUser => 'unittest@otobo.com',
+    CustomerUser => 'unittest@otobo.org',
     OrderBy      => [ 'Down', ],
     SortBy       => ['Changed'],
     UserID       => 1,
@@ -1709,7 +1710,7 @@ $Self->Is(
     Title        => '%sort/order by test%',
     Queues       => ['Raw'],
     CustomerID   => $CustomerNo,
-    CustomerUser => 'unittest@otobo.com',
+    CustomerUser => 'unittest@otobo.org',
     OrderBy      => [ 'Up', ],
     SortBy       => [ 'Changed', ],
     UserID       => 1,
@@ -1729,13 +1730,13 @@ my $TicketIDSortOrder3 = $TicketObject->TicketCreate(
     Priority     => '4 high',
     State        => 'new',
     CustomerNo   => $CustomerNo,
-    CustomerUser => 'unittest@otobo.com',
+    CustomerUser => 'unittest@otobo.org',
     OwnerID      => 1,
     UserID       => 1,
 );
 
 # wait 2 seconds
-$Helper->FixedTimeAddSeconds(2);
+FixedTimeAddSeconds(2);
 
 my $TicketIDSortOrder4 = $TicketObject->TicketCreate(
     Title        => 'Some Ticket_Title - ticket sort/order by tests2',
@@ -1744,13 +1745,13 @@ my $TicketIDSortOrder4 = $TicketObject->TicketCreate(
     Priority     => '4 high',
     State        => 'new',
     CustomerNo   => $CustomerNo,
-    CustomerUser => 'unittest@otobo.com',
+    CustomerUser => 'unittest@otobo.org',
     OwnerID      => 1,
     UserID       => 1,
 );
 
 # wait 2 seconds
-$Helper->FixedTimeAddSeconds(2);
+FixedTimeAddSeconds(2);
 
 my $TicketIDSortOrder5 = $TicketObject->TicketCreate(
     Title        => 'Some Ticket_Title - ticket sort/order by tests5 (with other queue)',
@@ -1759,7 +1760,7 @@ my $TicketIDSortOrder5 = $TicketObject->TicketCreate(
     Priority     => '3 normal',
     State        => 'new',
     CustomerNo   => $CustomerNo,
-    CustomerUser => 'unittest@otobo.com',
+    CustomerUser => 'unittest@otobo.org',
     OwnerID      => 1,
     UserID       => 1,
 );
@@ -1770,8 +1771,8 @@ my $TicketIDSortOrder5 = $TicketObject->TicketCreate(
     Title        => '%sort/order by test%',
     Queues       => ['Raw'],
     CustomerID   => $CustomerNo,
-    CustomerUser => 'unittest@otobo.com',
-    OrderBy      => [ 'Down', 'Down' ],
+    CustomerUser => 'unittest@otobo.org',
+    OrderBy      => [ 'Down',     'Down' ],
     SortBy       => [ 'Priority', 'Age' ],
     UserID       => 1,
     Limit        => 1,
@@ -1788,8 +1789,8 @@ $Self->Is(
     Title        => '%sort/order by test%',
     Queues       => ['Raw'],
     CustomerID   => $CustomerNo,
-    CustomerUser => 'unittest@otobo.com',
-    OrderBy      => [ 'Up', 'Down' ],
+    CustomerUser => 'unittest@otobo.org',
+    OrderBy      => [ 'Up',       'Down' ],
     SortBy       => [ 'Priority', 'Age' ],
     UserID       => 1,
     Limit        => 1,
@@ -1806,7 +1807,7 @@ $Self->Is(
     Title        => '%sort/order by test%',
     Queues       => ['Raw'],
     CustomerID   => $CustomerNo,
-    CustomerUser => 'unittest@otobo.com',
+    CustomerUser => 'unittest@otobo.org',
     OrderBy      => 'Down',
     SortBy       => 'Age',
     UserID       => 1,
@@ -1824,7 +1825,7 @@ $Self->Is(
     Title        => '%sort/order by test%',
     Queues       => ['Raw'],
     CustomerID   => $CustomerNo,
-    CustomerUser => 'unittest@otobo.com',
+    CustomerUser => 'unittest@otobo.org',
     OrderBy      => 'Up',
     SortBy       => 'Age',
     UserID       => 1,
@@ -1842,7 +1843,7 @@ $Self->Is(
     Title        => '%sort/order by test%',
     Queues       => [ 'Misc', 'Raw' ],
     CustomerID   => $CustomerNo,
-    CustomerUser => 'unittest@otobo.com',
+    CustomerUser => 'unittest@otobo.org',
     OrderBy      => 'Up',
     SortBy       => 'Queue',
     UserID       => 1,
@@ -1859,7 +1860,7 @@ $Count = $TicketObject->TicketSearch(
     Title        => '%sort/order by test%',
     Queues       => ['Raw'],
     CustomerID   => $CustomerNo,
-    CustomerUser => 'unittest@otobo.com',
+    CustomerUser => 'unittest@otobo.org',
     UserID       => 1,
     Limit        => 1,
 );
@@ -1911,7 +1912,7 @@ $TicketID = $TicketObject->TicketCreate(
     Priority     => '3 normal',
     State        => 'new',
     CustomerID   => '123465',
-    CustomerUser => 'unittest@otobo.com',
+    CustomerUser => 'unittest@otobo.org',
     OwnerID      => 1,
     UserID       => 1,
 );
@@ -2166,7 +2167,7 @@ $Self->Is(
 );
 
 # check that searches with NewerDate in the future are not executed
-$Helper->FixedTimeAddSeconds( -60 * 60 );
+FixedTimeAddSeconds( -60 * 60 );
 
 # Test TicketCreateTimeNewerDate (future date)
 $TicketCreateTimeNewerDate = $Kernel::OM->Create('Kernel::System::DateTime');
@@ -2337,7 +2338,7 @@ for my $QueueID (@QueueIDs) {
         Priority     => '3 normal',
         State        => 'new',
         CustomerID   => '123465',
-        CustomerUser => 'bugtest@otobo.com',
+        CustomerUser => 'bugtest@otobo.org',
         OwnerID      => 1,
         UserID       => 1,
     );
@@ -2366,7 +2367,7 @@ for my $QueueID (@QueueIDs) {
     );
 
     # Wait 1 second to have escalations.
-    $Helper->FixedTimeAddSeconds(1);
+    FixedTimeAddSeconds(1);
 
     # Renew objects because of transaction.
     $Kernel::OM->ObjectsDiscard(
@@ -2427,7 +2428,7 @@ my @Tests = (
 for my $Test (@Tests) {
     my @Tickets = $TicketObject->TicketSearch(
         Result            => 'ARRAY',
-        CustomerUserLogin => 'bugtest@otobo.com',
+        CustomerUserLogin => 'bugtest@otobo.org',
         UserID            => 1,
         %{ $Test->{Config} },
     );
@@ -2441,7 +2442,7 @@ for my $Test (@Tests) {
 # cleanup is done by RestoreDatabase but we need to delete the tickets to cleanup the filesystem too
 my @DeleteTicketList = $TicketObject->TicketSearch(
     Result            => 'ARRAY',
-    CustomerUserLogin => [ 'unittest@otobo.com', 'bugtest@otobo.com' ],
+    CustomerUserLogin => [ 'unittest@otobo.org', 'bugtest@otobo.org' ],
     UserID            => 1,
 );
 for my $TicketID (@DeleteTicketList) {
@@ -2462,7 +2463,7 @@ my $FulltextTicketID = $TicketObject->TicketCreate(
     Priority     => '3 normal',
     State        => 'open',
     CustomerID   => '123465',
-    CustomerUser => 'bugtest@otobo.com',
+    CustomerUser => 'bugtest@otobo.org',
     OwnerID      => 1,
     UserID       => 1,
 );
@@ -2588,13 +2589,13 @@ for my $Index ( 1 .. 3 ) {
         ValidID => 1,
         Comment => 'Unit Test Comment',
 
-        # ---
+# ---
         # ITSMCore
-        # ---
+# ---
         TypeID      => $ServiceTypeName2ID{Training},
         Criticality => '3 normal',
 
-        # ---
+# ---
         UserID => 1,
     ) || die "ServiceAdd() error.";
 
@@ -2610,12 +2611,12 @@ for my $Index ( 1 .. 3 ) {
         ValidID => 1,
         Comment => 'Unit Test Comment',
 
-        # ---
+# ---
         # ITSMCore
-        # ---
+# ---
         TypeID => $SLATypeName2ID{Other},
 
-        # ---
+# ---
         UserID => 1,
     ) || die "SLAAdd() error.";
 
@@ -2737,14 +2738,13 @@ for my $Index ( 1 .. 3 ) {
     },
 );
 
-my %ExpectedResult;
 undef @TicketIDs;
 for my $Test (@Tests) {
     my $TicketID = $TicketObject->TicketCreate(
         %{$Test},
         Title        => 'Unit Test ticket',
         CustomerNo   => 'Unit Test customer',
-        CustomerUser => 'unittest@otobo.com',
+        CustomerUser => 'unittest@otobo.org',
         Lock         => 'unlock',
         OwnerID      => 1,
         UserID       => 1,
@@ -2888,4 +2888,4 @@ $Self->True(
     "TicketCountByAttribute() for more then 1000 entries correct"
 );
 
-1;
+$Self->DoneTesting();

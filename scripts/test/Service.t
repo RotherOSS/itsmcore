@@ -2,7 +2,9 @@
 # OTOBO is a web-based ticketing system for service organisations.
 # --
 # Copyright (C) 2001-2020 OTRS AG, https://otrs.com/
-# Copyright (C) 2019-2021 Rother OSS GmbH, https://otobo.de/
+# Copyright (C) 2019-2026 Rother OSS GmbH, https://otobo.io/
+# --
+# $origin: otobo - ff9e297baf287e16071d3ac6ad7f6c13f11ac7fa - scripts/test/Service.t
 # --
 # This program is free software: you can redistribute it and/or modify it under
 # the terms of the GNU General Public License as published by the Free Software
@@ -13,14 +15,13 @@
 # You should have received a copy of the GNU General Public License
 # along with this program. If not, see <https://www.gnu.org/licenses/>.
 # --
-# This software comes with ABSOLUTELY NO WARRANTY. For details, see
-# the enclosed file COPYING for license information (GPL). If you
-# did not receive this file, see https://www.gnu.org/licenses/gpl-3.0.txt.
-# --
 
 use strict;
 use warnings;
 use utf8;
+
+# Set up the test driver $Self when we are running as a standalone script.
+use Kernel::System::UnitTest::RegisterDriver;
 
 use vars (qw($Self));
 
@@ -120,9 +121,9 @@ my $ItemData = [
         },
     },
 
-    # ---
+# ---
     # ITSMCore
-    # ---
+# ---
 
     # this service is NOT complete and must not be added
     {
@@ -144,7 +145,7 @@ my $ItemData = [
         },
     },
 
-    # ---
+# ---
 
     # this service must be inserted successfully
     {
@@ -153,13 +154,13 @@ my $ItemData = [
             ValidID => 1,
             UserID  => 1,
 
-            # ---
+# ---
             # ITSMCore
-            # ---
+# ---
             TypeID      => 1,
             Criticality => '3 normal',
 
-            # ---
+# ---
         },
         AddGet => {
             ParentID  => '',
@@ -170,13 +171,13 @@ my $ItemData = [
             CreateBy  => 1,
             ChangeBy  => 1,
 
-            # ---
+# ---
             # ITSMCore
-            # ---
+# ---
             TypeID      => 1,
             Criticality => '3 normal',
 
-            # ---
+# ---
         },
     },
 
@@ -213,9 +214,9 @@ my $ItemData = [
         },
     },
 
-    # ---
+# ---
     # ITSMCore
-    # ---
+# ---
 
     # the service one add-test before must be NOT updated (service is NOT complete)
     {
@@ -237,7 +238,7 @@ my $ItemData = [
         },
     },
 
-    # ---
+# ---
 
     # this service must be inserted successfully
     {
@@ -247,13 +248,13 @@ my $ItemData = [
             Comment => 'TestComment2',
             UserID  => 1,
 
-            # ---
+# ---
             # ITSMCore
-            # ---
+# ---
             TypeID      => 2,
             Criticality => '3 normal',
 
-            # ---
+# ---
         },
         AddGet => {
             ParentID  => '',
@@ -264,13 +265,13 @@ my $ItemData = [
             CreateBy  => 1,
             ChangeBy  => 1,
 
-            # ---
+# ---
             # ITSMCore
-            # ---
+# ---
             TypeID      => 2,
             Criticality => '3 normal',
 
-            # ---
+# ---
         },
     },
 
@@ -306,13 +307,13 @@ my $ItemData = [
             Comment => 'TestComment2UPDATE2',
             UserID  => $UserIDs[0],
 
-            # ---
+# ---
             # ITSMCore
-            # ---
+# ---
             TypeID      => 4,
             Criticality => '3 normal',
 
-            # ---
+# ---
         },
         UpdateGet => {
             ParentID  => '',
@@ -323,14 +324,14 @@ my $ItemData = [
             CreateBy  => 1,
             ChangeBy  => $UserIDs[0],
 
-            # ---
+# ---
             # ITSMCore
-            # ---
+# ---
             TypeID      => 4,
             Criticality => '3 normal',
             ,
 
-            # ---
+# ---
         },
     },
 
@@ -342,13 +343,13 @@ my $ItemData = [
             Comment => 'TestComment2UPDATE3',
             UserID  => $UserIDs[1],
 
-            # ---
+# ---
             # ITSMCore
-            # ---
+# ---
             TypeID      => 1,
             Criticality => '3 normal',
 
-            # ---
+# ---
         },
         UpdateGet => {
             ParentID  => '',
@@ -359,13 +360,13 @@ my $ItemData = [
             CreateBy  => 1,
             ChangeBy  => $UserIDs[1],
 
-            # ---
+# ---
             # ITSMCore
-            # ---
+# ---
             TypeID      => 1,
             Criticality => '3 normal',
 
-            # ---
+# ---
         },
     },
 
@@ -431,13 +432,13 @@ my $ItemData = [
             Comment => " \t \n \r Test Comment \t \n \r ",
             UserID  => 1,
 
-            # ---
+# ---
             # ITSMCore
-            # ---
+# ---
             TypeID      => 2,
             Criticality => '3 normal',
 
-            # ---
+# ---
         },
         AddGet => {
             ParentID  => '',
@@ -448,13 +449,13 @@ my $ItemData = [
             CreateBy  => 1,
             ChangeBy  => 1,
 
-            # ---
+# ---
             # ITSMCore
-            # ---
+# ---
             TypeID      => 2,
             Criticality => '3 normal',
 
-            # ---
+# ---
         },
     },
 
@@ -466,13 +467,13 @@ my $ItemData = [
             Comment => " \t \n \r Test Comment \t \n \r ",
             UserID  => $UserIDs[1],
 
-            # ---
+# ---
             # ITSMCore
-            # ---
+# ---
             TypeID      => 1,
             Criticality => '3 normal',
 
-            # ---
+# ---
         },
         UpdateGet => {
             ParentID  => '',
@@ -483,13 +484,13 @@ my $ItemData = [
             CreateBy  => 1,
             ChangeBy  => $UserIDs[1],
 
-            # ---
+# ---
             # ITSMCore
-            # ---
+# ---
             TypeID      => 1,
             Criticality => '3 normal',
 
-            # ---
+# ---
         },
     },
 
@@ -501,13 +502,13 @@ my $ItemData = [
             Comment => ' Ѡ Ѥ TestComment5 Ϡ Ω ',
             UserID  => 1,
 
-            # ---
+# ---
             # ITSMCore
-            # ---
+# ---
             TypeID      => 1,
             Criticality => '3 normal',
 
-            # ---
+# ---
         },
         AddGet => {
             ParentID  => '',
@@ -518,13 +519,13 @@ my $ItemData = [
             CreateBy  => 1,
             ChangeBy  => 1,
 
-            # ---
+# ---
             # ITSMCore
-            # ---
+# ---
             TypeID      => 1,
             Criticality => '3 normal',
 
-            # ---
+# ---
         },
     },
 
@@ -536,13 +537,13 @@ my $ItemData = [
             Comment => ' Ѡ Ѥ TestComment5 Ϡ Ω UPDATE1',
             UserID  => $UserIDs[0],
 
-            # ---
+# ---
             # ITSMCore
-            # ---
+# ---
             TypeID      => 1,
             Criticality => '3 normal',
 
-            # ---
+# ---
         },
         UpdateGet => {
             ParentID  => '',
@@ -553,13 +554,13 @@ my $ItemData = [
             CreateBy  => 1,
             ChangeBy  => $UserIDs[0],
 
-            # ---
+# ---
             # ITSMCore
-            # ---
+# ---
             TypeID      => 1,
             Criticality => '3 normal',
 
-            # ---
+# ---
         },
     },
 
@@ -571,13 +572,13 @@ my $ItemData = [
             Comment => ' [test]%*\\ Test Comment [test]%*\\ ',
             UserID  => 1,
 
-            # ---
+# ---
             # ITSMCore
-            # ---
+# ---
             TypeID      => 1,
             Criticality => '3 normal',
 
-            # ---
+# ---
         },
         AddGet => {
             ParentID  => '',
@@ -588,13 +589,13 @@ my $ItemData = [
             CreateBy  => 1,
             ChangeBy  => 1,
 
-            # ---
+# ---
             # ITSMCore
-            # ---
+# ---
             TypeID      => 1,
             Criticality => '3 normal',
 
-            # ---
+# ---
         },
     },
 
@@ -606,13 +607,13 @@ my $ItemData = [
             Comment => ' [test]%*\\ Test Comment UPDATE1 [test]%*\\ ',
             UserID  => $UserIDs[1],
 
-            # ---
+# ---
             # ITSMCore
-            # ---
+# ---
             TypeID      => 1,
             Criticality => '3 normal',
 
-            # ---
+# ---
         },
         UpdateGet => {
             ParentID  => '',
@@ -623,13 +624,13 @@ my $ItemData = [
             CreateBy  => 1,
             ChangeBy  => $UserIDs[1],
 
-            # ---
+# ---
             # ITSMCore
-            # ---
+# ---
             TypeID      => 1,
             Criticality => '3 normal',
 
-            # ---
+# ---
         },
     },
 
@@ -640,13 +641,13 @@ my $ItemData = [
             ValidID => 1,
             UserID  => 1,
 
-            # ---
+# ---
             # ITSMCore
-            # ---
+# ---
             TypeID      => 1,
             Criticality => '3 normal',
 
-            # ---
+# ---
         },
         AddGet => {
             ParentID  => '',
@@ -656,13 +657,13 @@ my $ItemData = [
             CreateBy  => 1,
             ChangeBy  => 1,
 
-            # ---
+# ---
             # ITSMCore
-            # ---
+# ---
             TypeID      => 1,
             Criticality => '3 normal',
 
-            # ---
+# ---
         },
     },
 
@@ -674,13 +675,13 @@ my $ItemData = [
             ValidID  => 1,
             UserID   => 1,
 
-            # ---
+# ---
             # ITSMCore
-            # ---
+# ---
             TypeID      => 1,
             Criticality => '3 normal',
 
-            # ---
+# ---
         },
         AddGet => {
             ParentID  => 'LASTADDID',
@@ -690,13 +691,13 @@ my $ItemData = [
             CreateBy  => 1,
             ChangeBy  => 1,
 
-            # ---
+# ---
             # ITSMCore
-            # ---
+# ---
             TypeID      => 1,
             Criticality => '3 normal',
 
-            # ---
+# ---
         },
     },
 
@@ -708,13 +709,13 @@ my $ItemData = [
             ValidID  => 1,
             UserID   => 1,
 
-            # ---
+# ---
             # ITSMCore
-            # ---
+# ---
             TypeID      => 1,
             Criticality => '3 normal',
 
-            # ---
+# ---
         },
         AddGet => {
             ParentID  => 'LASTADDID',
@@ -724,13 +725,13 @@ my $ItemData = [
             CreateBy  => 1,
             ChangeBy  => 1,
 
-            # ---
+# ---
             # ITSMCore
-            # ---
+# ---
             TypeID      => 1,
             Criticality => '3 normal',
 
-            # ---
+# ---
         },
     },
 
@@ -752,13 +753,13 @@ my $ItemData = [
             ValidID  => 1,
             UserID   => 1,
 
-            # ---
+# ---
             # ITSMCore
-            # ---
+# ---
             TypeID      => 1,
             Criticality => '3 normal',
 
-            # ---
+# ---
         },
         UpdateGet => {
             ParentID  => '',
@@ -768,13 +769,13 @@ my $ItemData = [
             CreateBy  => 1,
             ChangeBy  => 1,
 
-            # ---
+# ---
             # ITSMCore
-            # ---
+# ---
             TypeID      => 1,
             Criticality => '3 normal',
 
-            # ---
+# ---
         },
     },
 
@@ -786,13 +787,13 @@ my $ItemData = [
             ValidID  => 1,
             UserID   => 1,
 
-            # ---
+# ---
             # ITSMCore
-            # ---
+# ---
             TypeID      => 1,
             Criticality => '3 normal',
 
-            # ---
+# ---
         },
         UpdateGet => {
             ParentID => 'LASTLASTADDID',
@@ -805,13 +806,13 @@ my $ItemData = [
             CreateBy  => 1,
             ChangeBy  => 1,
 
-            # ---
+# ---
             # ITSMCore
-            # ---
+# ---
             TypeID      => 1,
             Criticality => '3 normal',
 
-            # ---
+# ---
         },
     },
 ];
@@ -1095,13 +1096,13 @@ my $ServiceList2ServiceID = $ServiceObject->ServiceAdd(
     ValidID => 1,
     UserID  => 1,
 
-    # ---
+# ---
     # ITSMCore
-    # ---
+# ---
     TypeID      => 1,
     Criticality => '3 normal',
 
-    # ---
+# ---
 );
 
 my %ServiceList2b = $ServiceObject->ServiceList(
@@ -1185,13 +1186,13 @@ for my $ServiceName (@ServiceNames) {
         ValidID => 1,
         UserID  => 1,
 
-        # ---
+# ---
         # ITSMCore
-        # ---
+# ---
         TypeID      => 1,
         Criticality => '3 normal',
 
-        # ---
+# ---
     );
 
     $Counter1++;
@@ -1273,12 +1274,12 @@ $Self->Is(
             ServiceID => $ServiceData->{ServiceID},
             UserID    => 1,
 
-            # ---
+# ---
             # ITSMCore
-            # ---
+# ---
             IncidentState => 1,
 
-            # ---
+# ---
         );
         $Counter++;
         $Self->IsDeeply(
@@ -1295,13 +1296,13 @@ my $ServiceGrandFatherID = $ServiceObject->ServiceAdd(
     ParentID => 0,
     ValidID  => 1,
 
-    # ---
+# ---
     # ITSMCore
-    # ---
+# ---
     TypeID      => 1,
     Criticality => '3 normal',
 
-    # ---
+# ---
     Comment => 'Testing service',
     UserID  => 1,
 );
@@ -1317,13 +1318,13 @@ my $ServiceFatherID = $ServiceObject->ServiceAdd(
     ParentID => $ServiceGrandFatherID,
     ValidID  => 1,
 
-    # ---
+# ---
     # ITSMCore
-    # ---
+# ---
     TypeID      => 1,
     Criticality => '3 normal',
 
-    # ---
+# ---
     Comment => 'Testing service',
     UserID  => 1,
 );
@@ -1339,13 +1340,13 @@ my $ServiceSonID = $ServiceObject->ServiceAdd(
     ParentID => $ServiceFatherID,
     ValidID  => 1,
 
-    # ---
+# ---
     # ITSMCore
-    # ---
+# ---
     TypeID      => 1,
     Criticality => '3 normal',
 
-    # ---
+# ---
     Comment => 'Testing service',
     UserID  => 1,
 );
@@ -1444,4 +1445,4 @@ $Self->IsDeeply(
 
 # cleanup is done by RestoreDatabase
 
-1;
+$Self->DoneTesting();

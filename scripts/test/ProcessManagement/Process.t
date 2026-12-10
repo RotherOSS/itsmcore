@@ -2,7 +2,9 @@
 # OTOBO is a web-based ticketing system for service organisations.
 # --
 # Copyright (C) 2001-2020 OTRS AG, https://otrs.com/
-# Copyright (C) 2019-2021 Rother OSS GmbH, https://otobo.de/
+# Copyright (C) 2019-2026 Rother OSS GmbH, https://otobo.io/
+# --
+# $origin: otobo - ff9e297baf287e16071d3ac6ad7f6c13f11ac7fa - scripts/test/ProcessManagement/Process.t
 # --
 # This program is free software: you can redistribute it and/or modify it under
 # the terms of the GNU General Public License as published by the Free Software
@@ -13,14 +15,13 @@
 # You should have received a copy of the GNU General Public License
 # along with this program. If not, see <https://www.gnu.org/licenses/>.
 # --
-# This software comes with ABSOLUTELY NO WARRANTY. For details, see
-# the enclosed file COPYING for license information (GPL). If you
-# did not receive this file, see https://www.gnu.org/licenses/gpl-3.0.txt.
-# --
 
 use strict;
 use warnings;
 use utf8;
+
+# Set up the test driver $Self when we are running as a standalone script.
+use Kernel::System::UnitTest::RegisterDriver;
 
 use vars (qw($Self));
 
@@ -142,13 +143,13 @@ my %SLATypeName2ID = reverse %{$SLATypeList};
 my $ServiceID = $ServiceObject->ServiceAdd(
     Name => $RandomID,
 
-    # ---
+# ---
     # ITSMCore
-    # ---
+# ---
     TypeID      => $ServiceTypeName2ID{Training},
     Criticality => '3 normal',
 
-    # ---
+# ---
     ValidID => 1,
     UserID  => 1,
 );
@@ -163,12 +164,12 @@ $ServiceObject->CustomerUserServiceMemberAdd(
 my $SLAID = $Kernel::OM->Get('Kernel::System::SLA')->SLAAdd(
     ServiceIDs => [$ServiceID],
 
-    # ---
+# ---
     # ITSMCore
-    # ---
+# ---
     TypeID => $SLATypeName2ID{Other},
 
-    # ---
+# ---
     Name    => $RandomID,
     ValidID => 1,
     UserID  => 1,
@@ -1270,7 +1271,7 @@ my @Tests = (
             ActivityEntityID => undef,
             TicketID         => $TicketID,
             UserID           => 1,
-            Message =>
+            Message          =>
                 'ProcessTicketActivitySet() (Set ActivityEntityID on Ticket with no ActivityEntityID)',
             TestType => 'False',
         }
@@ -1319,7 +1320,7 @@ my @Tests = (
             ActivityEntityID => 'A3',
             TicketID         => $TicketID,
             UserID           => 1,
-            Message =>
+            Message          =>
                 'ProcessTicketActivitySet() (Set ActivityEntityID on Ticket with no ProcessEntityID)',
             TestType => 'False',
         }
@@ -1368,7 +1369,7 @@ my @Tests = (
             ActivityEntityID => 'A3',
             TicketID         => undef,
             UserID           => 1,
-            Message =>
+            Message          =>
                 'ProcessTicketActivitySet() (Set ActivityEntityID on Ticket with no TicketID)',
             TestType => 'False',
         }
@@ -1417,7 +1418,7 @@ my @Tests = (
             ActivityEntityID => 'A3',
             TicketID         => $TicketID,
             UserID           => 1,
-            Message =>
+            Message          =>
                 'ProcessTicketActivitySet() (Set ActivityEntityID on Ticket with invalid ActivityEntityID)',
             TestType => 'False',
         }
@@ -1472,7 +1473,7 @@ my @Tests = (
             ActivityEntityID => 'A1',
             TicketID         => $TicketID,
             UserID           => 1,
-            Message =>
+            Message          =>
                 'ProcessTicketActivitySet() (Set ActivityEntityID on Ticket with invalid ProcessEntityID)',
             TestType => 'False',
         }
@@ -1527,7 +1528,7 @@ my @Tests = (
             ActivityEntityID => 'A1',
             TicketID         => $TicketID,
             UserID           => 1,
-            Message =>
+            Message          =>
                 'ProcessTicketActivitySet() (Set ActivityEntityID on Ticket with valid Config)',
             TestType => 'True',
         }
@@ -1568,7 +1569,7 @@ my @Tests = (
             ProcessEntityID => 'P17',
             TicketID        => $TicketID,
             UserID          => 1,
-            Message =>
+            Message         =>
                 'ProcessTicketProcessSet() (Set ProcessEntityID on Ticket with invalid ProcessEntityID)',
             TestType => 'False',
         },
@@ -1609,7 +1610,7 @@ my @Tests = (
             ProcessEntityID => 'P1',
             TicketID        => undef,
             UserID          => 1,
-            Message =>
+            Message         =>
                 'ProcessTicketProcessSet() (Set ProcessEntityID on Ticket with invalid TicketID)',
             TestType => 'False',
         },
@@ -1650,7 +1651,7 @@ my @Tests = (
             ProcessEntityID => 'P1',
             TicketID        => $TicketID,
             UserID          => 1,
-            Message =>
+            Message         =>
                 'ProcessTicketProcessSet() (Set ProcessEntityID on Ticket with valid Config)',
             TestType => 'True',
         },
@@ -1763,7 +1764,7 @@ my @Tests = (
                 },
                 'Process::TransitionAction' => {
                     'TA1' => {
-                        Name => 'Queue Move',
+                        Name   => 'Queue Move',
                         Module =>
                             'Kernel::System::ProcessManagement::TransitionAction::TicketQueueSet',
                         Config => {
@@ -1772,7 +1773,7 @@ my @Tests = (
 
                     },
                     'TA2' => {
-                        Name => 'Queue Move',
+                        Name   => 'Queue Move',
                         Module =>
                             'Kernel::System::ProcessManagement::TransitionAction::TicketQueueSet',
                         Config => {
@@ -1781,7 +1782,7 @@ my @Tests = (
 
                     },
                     'TA3' => {
-                        Name => 'Queue Move',
+                        Name   => 'Queue Move',
                         Module =>
                             'Kernel::System::ProcessManagement::TransitionAction::TicketQueueSet',
                         Config => {
@@ -1796,7 +1797,7 @@ my @Tests = (
             TicketID         => $TicketID,
             UserID           => 1,
             CheckOnly        => 0,
-            Message =>
+            Message          =>
                 'ProcessTransition() (matching Transition change ActivityEntityID and Action Queue Move to Misc)',
             TestType => 'True',
         }
@@ -1927,7 +1928,7 @@ my @Tests = (
                 },
                 'Process::TransitionAction' => {
                     'TA1' => {
-                        Name => 'Queue Move',
+                        Name   => 'Queue Move',
                         Module =>
                             'Kernel::System::ProcessManagement::TransitionAction::TicketQueueSet',
                         Config => {
@@ -1936,7 +1937,7 @@ my @Tests = (
 
                     },
                     'TA2' => {
-                        Name => 'Queue Move',
+                        Name   => 'Queue Move',
                         Module =>
                             'Kernel::System::ProcessManagement::TransitionAction::TicketQueueSet',
                         Config => {
@@ -1945,7 +1946,7 @@ my @Tests = (
 
                     },
                     'TA3' => {
-                        Name => 'Queue Move',
+                        Name   => 'Queue Move',
                         Module =>
                             'Kernel::System::ProcessManagement::TransitionAction::TicketQueueSet',
                         Config => {
@@ -1960,7 +1961,7 @@ my @Tests = (
             TicketID         => $TicketID,
             UserID           => 1,
             CheckOnly        => 0,
-            Message =>
+            Message          =>
                 'ProcessTransition() (matching Transition change ActivityEntityID and TransitionAction Queue Move to Raw)',
             TestType => 'True',
         }
@@ -2032,7 +2033,7 @@ my @Tests = (
                 },
                 'Process::TransitionAction' => {
                     'TA1' => {
-                        Name => 'Service Set',
+                        Name   => 'Service Set',
                         Module =>
                             'Kernel::System::ProcessManagement::TransitionAction::TicketServiceSet',
                         Config => {
@@ -2041,7 +2042,7 @@ my @Tests = (
 
                     },
                     'TA2' => {
-                        Name => 'SLA Set',
+                        Name   => 'SLA Set',
                         Module =>
                             'Kernel::System::ProcessManagement::TransitionAction::TicketSLASet',
                         Config => {
@@ -2055,7 +2056,7 @@ my @Tests = (
             TicketID         => $TicketID,
             UserID           => 1,
             CheckOnly        => 0,
-            Message =>
+            Message          =>
                 'ProcessTransition() (matching Transition Actions Service Set and SLA Set)',
             TestType       => 'TicketValues',
             ExpectedResult => {
@@ -2466,4 +2467,4 @@ for my $Test (@Tests) {
 
 # cleanup is done by RestoreDatabase
 
-1;
+$Self->DoneTesting();

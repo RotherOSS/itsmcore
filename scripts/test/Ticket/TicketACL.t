@@ -2,7 +2,9 @@
 # OTOBO is a web-based ticketing system for service organisations.
 # --
 # Copyright (C) 2001-2020 OTRS AG, https://otrs.com/
-# Copyright (C) 2019-2021 Rother OSS GmbH, https://otobo.de/
+# Copyright (C) 2019-2026 Rother OSS GmbH, https://otobo.io/
+# --
+# $origin: otobo - ff9e297baf287e16071d3ac6ad7f6c13f11ac7fa - scripts/test/Ticket/TicketACL.t
 # --
 # This program is free software: you can redistribute it and/or modify it under
 # the terms of the GNU General Public License as published by the Free Software
@@ -13,14 +15,13 @@
 # You should have received a copy of the GNU General Public License
 # along with this program. If not, see <https://www.gnu.org/licenses/>.
 # --
-# This software comes with ABSOLUTELY NO WARRANTY. For details, see
-# the enclosed file COPYING for license information (GPL). If you
-# did not receive this file, see https://www.gnu.org/licenses/gpl-3.0.txt.
-# --
 
 use strict;
 use warnings;
 use utf8;
+
+# Set up the test driver $Self when we are running as a standalone script.
+use Kernel::System::UnitTest::RegisterDriver;
 
 use vars (qw($Self));
 
@@ -145,13 +146,13 @@ my $ServiceName = 'Service_' . $RandomID;
 my $ServiceID   = $ServiceObject->ServiceAdd(
     Name => $ServiceName,
 
-    # ---
+# ---
     # ITSMCore
-    # ---
+# ---
     TypeID      => $ServiceTypeName2ID{Training},
     Criticality => '3 normal',
 
-    # ---
+# ---
     ValidID => $ValidList{'valid'},
     UserID  => 1,
 );
@@ -166,13 +167,13 @@ my $NewServiceName = 'NewService_' . $RandomID;
 my $NewServiceID   = $ServiceObject->ServiceAdd(
     Name => $NewServiceName,
 
-    # ---
+# ---
     # ITSMCore
-    # ---
+# ---
     TypeID      => $ServiceTypeName2ID{Training},
     Criticality => '3 normal',
 
-    # ---
+# ---
     ValidID => $ValidList{'valid'},
     UserID  => 1,
 );
@@ -242,12 +243,12 @@ my $SLAName = 'SLA_' . $RandomID;
 my $SLAID   = $SLAObject->SLAAdd(
     Name => $SLAName,
 
-    # ---
+# ---
     # ITSMCore
-    # ---
+# ---
     TypeID => $SLATypeName2ID{Other},
 
-    # ---
+# ---
     ValidID => $ValidList{'valid'},
     UserID  => 1,
 );
@@ -262,12 +263,12 @@ my $NewSLAName = 'NewSLA_' . $RandomID;
 my $NewSLAID   = $SLAObject->SLAAdd(
     Name => $NewSLAName,
 
-    # ---
+# ---
     # ITSMCore
-    # ---
+# ---
     TypeID => $SLATypeName2ID{Other},
 
-    # ---
+# ---
     ValidID => $ValidList{'valid'},
     UserID  => 1,
 );
@@ -4249,4 +4250,4 @@ $ExecuteTests->( Tests => \@Tests );
 
 # cleanup is done by RestoreDatabase.
 
-1;
+$Self->DoneTesting();

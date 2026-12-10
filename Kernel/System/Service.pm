@@ -4,7 +4,7 @@
 # Copyright (C) 2001-2020 OTRS AG, https://otrs.com/
 # Copyright (C) 2019-2026 Rother OSS GmbH, https://otobo.io/
 # --
-# $origin: otobo - c4729719b9788da163909113055de495fac35df4 - Kernel/System/Service.pm
+# $origin: otobo - ff9e297baf287e16071d3ac6ad7f6c13f11ac7fa - Kernel/System/Service.pm
 # --
 # This program is free software: you can redistribute it and/or modify it under
 # the terms of the GNU General Public License as published by the Free Software
@@ -807,7 +807,7 @@ sub ServiceAdd {
             . 'VALUES (?, ?, ?, current_timestamp, ?, current_timestamp, ?, ?, ?)',
         Bind => [
             \$Param{FullName}, \$Param{ValidID}, \$Param{Comment},
-            \$Param{UserID}, \$Param{UserID}, \$Param{TypeID}, \$Param{Criticality},
+            \$Param{UserID},   \$Param{UserID},  \$Param{TypeID}, \$Param{Criticality},
         ],
 # ---
     );
@@ -972,7 +972,7 @@ sub ServiceUpdate {
             . ' WHERE id = ?',
         Bind => [
             \$Param{FullName}, \$Param{ValidID}, \$Param{Comment},
-            \$Param{UserID}, \$Param{TypeID}, \$Param{Criticality}, \$Param{ServiceID},
+            \$Param{UserID},   \$Param{TypeID},  \$Param{Criticality}, \$Param{ServiceID},
         ],
 # ---
     );

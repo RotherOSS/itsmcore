@@ -2,7 +2,9 @@
 # OTOBO is a web-based ticketing system for service organisations.
 # --
 # Copyright (C) 2001-2020 OTRS AG, https://otrs.com/
-# Copyright (C) 2019-2021 Rother OSS GmbH, https://otobo.de/
+# Copyright (C) 2019-2026 Rother OSS GmbH, https://otobo.io/
+# --
+# $origin: otobo - ff9e297baf287e16071d3ac6ad7f6c13f11ac7fa - scripts/test/Selenium/Agent/Admin/AdminUser.t
 # --
 # This program is free software: you can redistribute it and/or modify it under
 # the terms of the GNU General Public License as published by the Free Software
@@ -13,18 +15,19 @@
 # You should have received a copy of the GNU General Public License
 # along with this program. If not, see <https://www.gnu.org/licenses/>.
 # --
-# This software comes with ABSOLUTELY NO WARRANTY. For details, see
-# the enclosed file COPYING for license information (GPL). If you
-# did not receive this file, see https://www.gnu.org/licenses/gpl-3.0.txt.
-# --
 
 use strict;
 use warnings;
 use utf8;
 
+# Set up the test driver $Self when we are running as a standalone script.
+use Kernel::System::UnitTest::RegisterDriver;
+
 use vars (qw($Self));
 
-my $Selenium = $Kernel::OM->Get('Kernel::System::UnitTest::Selenium');
+# OTOBO modules
+use Kernel::System::UnitTest::Selenium;
+my $Selenium = Kernel::System::UnitTest::Selenium->new( LogExecuteCommandActive => 1 );
 
 $Selenium->RunTest(
     sub {
@@ -214,7 +217,7 @@ $Selenium->RunTest(
             "There is a class 'Invalid' for test Agent",
         );
 
-        # Testing bug#13463 (https://bugs.otobo.org/show_bug.cgi?id=13463),
+        # Testing bug#13463 (https://bugs.otrs.org/show_bug.cgi?id=13463),
         #   updating Agent data, removes it's 'My Queue' and 'My Services' preferences.
         my $QueueName = 'TestQueue' . $RandomID;
         my $QueueID   = $Kernel::OM->Get('Kernel::System::Queue')->QueueAdd(
@@ -237,13 +240,13 @@ $Selenium->RunTest(
             Name    => $ServiceName,
             Comment => 'Selenium Test',
 
-            # ---
+# ---
             # ITSMCore
-            # ---
+# ---
             TypeID      => 1,
             Criticality => '3 normal',
 
-            # ---
+# ---
             ValidID => 1,
             UserID  => 1,
         );
@@ -268,8 +271,8 @@ $Selenium->RunTest(
 
         # Wait for the AJAX call to finish.
         $Selenium->WaitFor(
-            JavaScript =>
-                "return typeof(\$) === 'function' && \$('#QueueID').closest('.WidgetSimple').hasClass('HasOverlay')"
+            ElementMissing =>
+                "//i[contains(\@class,\'fa fa-circle-o-notch fa-spin\')]"
         );
         $Selenium->WaitFor(
             JavaScript =>
@@ -287,8 +290,8 @@ $Selenium->RunTest(
 
         # Wait for the AJAX call to finish.
         $Selenium->WaitFor(
-            JavaScript =>
-                "return typeof(\$) === 'function' && \$('#ServiceID').closest('.WidgetSimple').hasClass('HasOverlay')"
+            ElementMissing =>
+                "//i[contains(\@class,\'fa fa-circle-o-notch fa-spin\')]"
         );
         $Selenium->WaitFor(
             JavaScript =>
@@ -337,6 +340,115 @@ $Selenium->RunTest(
             "Selected Service '$ServiceName' is in 'My Services'",
         );
 
+        # Create another test user.
+        my $TestUserLogin2 = $Helper->TestUserCreate(
+            Groups => [ 'admin', 'users' ],
+        ) || die "Did not get test user";
+
+        $Selenium->Login(
+            Type     => 'Agent',
+            User     => $TestUserLogin2,
+            Password => $TestUserLogin2,
+        );
+
+        my $SchedulerDBObject = $Kernel::OM->Get('Kernel::System::Daemon::SchedulerDB');
+
+        for my $Test (qw(ChangeUserLogin SetToInvalid)) {
+
+            # Navigate to AdminUser screen.
+            $Selenium->VerifiedGet("${ScriptAlias}index.pl?Action=AdminUser");
+
+            # Remove scheduled asynchronous tasks from DB, as they may interfere with tests run later.
+            my @AllTasks = $SchedulerDBObject->TaskList(
+                Type => 'AsynchronousExecutor',
+            );
+            for my $Task (@AllTasks) {
+                if ( $Task->{Name} eq 'Kernel::System::AuthSession-RemoveSessionByUser()' ) {
+                    my $Success = $SchedulerDBObject->TaskDelete(
+                        TaskID => $Task->{TaskID},
+                    );
+                    $Self->True(
+                        $Success,
+                        "$Test - TaskID $Task->{TaskID} is deleted",
+                    );
+                }
+            }
+
+            $Selenium->find_element( "#Search", 'css' )->clear();
+            $Selenium->find_element( "#Search", 'css' )->send_keys($TestUserLogin);
+            $Selenium->find_element("//button[\@value='Search'][\@type='submit']")->VerifiedClick();
+
+            if ( $Test eq 'ChangeUserLogin' ) {
+                $Selenium->WaitFor(
+                    JavaScript => "return typeof(\$) === 'function' && \$('#User a:contains($TestUserLogin)').length;"
+                );
+
+                $Selenium->find_element( $TestUserLogin, 'link_text' )->VerifiedClick();
+
+                $Selenium->WaitFor(
+                    JavaScript => "return typeof(\$) === 'function' && \$('#UserLogin').length;"
+                );
+
+                $Self->Is(
+                    $Selenium->find_element( "#UserLogin", 'css' )->get_value(),
+                    $TestUserLogin,
+                    "$Test - UserLogin value is correct",
+                );
+
+                $Selenium->find_element( "#UserLogin", 'css' )->send_keys('-edit');
+                $Selenium->find_element( "#Submit",    'css' )->VerifiedClick();
+            }
+            else {
+                $TestUserLogin .= '-edit';
+                $Selenium->WaitFor(
+                    JavaScript => "return typeof(\$) === 'function' && \$('#User a:contains($TestUserLogin)').length;"
+                );
+
+                $Selenium->find_element( $TestUserLogin, 'link_text' )->VerifiedClick();
+
+                $Selenium->WaitFor(
+                    JavaScript => "return typeof(\$) === 'function' && \$('#ValidID').length;"
+                );
+
+                $Self->Is(
+                    $Selenium->find_element( "#ValidID", 'css' )->get_value(),
+                    1,
+                    "$Test - ValidID value is correct",
+                );
+
+                $Selenium->InputFieldValueSet(
+                    Element => '#ValidID',
+                    Value   => 2,
+                );
+
+                $Selenium->find_element( "#Submit", 'css' )->VerifiedClick();
+            }
+
+            @AllTasks = $SchedulerDBObject->TaskList(
+                Type => 'AsynchronousExecutor',
+            );
+
+            for my $Task (@AllTasks) {
+                if ( $Task->{Name} eq 'Kernel::System::AuthSession-RemoveSessionByUser()' ) {
+                    $Self->True(
+                        $Task->{TaskID},
+                        "$Test - Task (Name 'RemoveSessionByUser()', TaskID $Task->{TaskID}) is found",
+                    );
+
+                    my $Success = $SchedulerDBObject->TaskDelete(
+                        TaskID => $Task->{TaskID},
+                    );
+                    $Self->True(
+                        $Success,
+                        "$Test - TaskID $Task->{TaskID} is deleted",
+                    );
+                }
+            }
+
+        }
+
+        # Cleanup.
+
         # Delete Queue.
         my $DBObject = $Kernel::OM->Get('Kernel::System::DB');
         my $Success  = $DBObject->Do(
@@ -381,4 +493,4 @@ $Selenium->RunTest(
 
 );
 
-1;
+$Self->DoneTesting();

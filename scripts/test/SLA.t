@@ -2,7 +2,9 @@
 # OTOBO is a web-based ticketing system for service organisations.
 # --
 # Copyright (C) 2001-2020 OTRS AG, https://otrs.com/
-# Copyright (C) 2019-2021 Rother OSS GmbH, https://otobo.de/
+# Copyright (C) 2019-2026 Rother OSS GmbH, https://otobo.io/
+# --
+# $origin: otobo - ff9e297baf287e16071d3ac6ad7f6c13f11ac7fa - scripts/test/SLA.t
 # --
 # This program is free software: you can redistribute it and/or modify it under
 # the terms of the GNU General Public License as published by the Free Software
@@ -13,14 +15,13 @@
 # You should have received a copy of the GNU General Public License
 # along with this program. If not, see <https://www.gnu.org/licenses/>.
 # --
-# This software comes with ABSOLUTELY NO WARRANTY. For details, see
-# the enclosed file COPYING for license information (GPL). If you
-# did not receive this file, see https://www.gnu.org/licenses/gpl-3.0.txt.
-# --
 
 use strict;
 use warnings;
 use utf8;
+
+# Set up the test driver $Self when we are running as a standalone script.
+use Kernel::System::UnitTest::RegisterDriver;
 
 use vars (qw($Self));
 
@@ -93,13 +94,13 @@ for my $Counter ( 1 .. 3 ) {
         ValidID => 1,
         UserID  => 1,
 
-        # ---
+# ---
         # ITSMCore
-        # ---
+# ---
         TypeID      => 1,
         Criticality => '3 normal',
 
-        # ---
+# ---
     );
 
     push @ServiceIDs, $ServiceID;
@@ -123,12 +124,12 @@ my $ItemData = [
             ValidID => 1,
             UserID  => 1,
 
-            # ---
+# ---
             # ITSMCore
-            # ---
+# ---
             TypeID => 1,
 
-            # ---
+# ---
         },
     },
 
@@ -138,12 +139,12 @@ my $ItemData = [
             Name   => $SLAName[0],
             UserID => 1,
 
-            # ---
+# ---
             # ITSMCore
-            # ---
+# ---
             TypeID => 1,
 
-            # ---
+# ---
         },
     },
 
@@ -153,18 +154,18 @@ my $ItemData = [
             Name    => $SLAName[0],
             ValidID => 1,
 
-            # ---
+# ---
             # ITSMCore
-            # ---
+# ---
             TypeID => 1,
 
-            # ---
+# ---
         },
     },
 
-    # ---
+# ---
     # ITSMCore
-    # ---
+# ---
     # this SLA is NOT complete and must not be added
     {
         Add => {
@@ -174,7 +175,7 @@ my $ItemData = [
         },
     },
 
-    # ---
+# ---
 
     # service ids must be an array reference (check return false)
     {
@@ -184,12 +185,12 @@ my $ItemData = [
             ValidID    => 1,
             UserID     => 1,
 
-            # ---
+# ---
             # ITSMCore
-            # ---
+# ---
             TypeID => 1,
 
-            # ---
+# ---
         },
     },
 
@@ -201,12 +202,12 @@ my $ItemData = [
             ValidID    => 1,
             UserID     => 1,
 
-            # ---
+# ---
             # ITSMCore
-            # ---
+# ---
             TypeID => 1,
 
-            # ---
+# ---
         },
     },
 
@@ -218,12 +219,12 @@ my $ItemData = [
             ValidID    => 1,
             UserID     => 1,
 
-            # ---
+# ---
             # ITSMCore
-            # ---
+# ---
             TypeID => 1,
 
-            # ---
+# ---
         },
     },
 
@@ -234,12 +235,12 @@ my $ItemData = [
             ValidID => 1,
             UserID  => 1,
 
-            # ---
+# ---
             # ITSMCore
-            # ---
+# ---
             TypeID => 1,
 
-            # ---
+# ---
         },
         AddGet => {
             ServiceIDs          => [],
@@ -256,12 +257,12 @@ my $ItemData = [
             CreateBy            => 1,
             ChangeBy            => 1,
 
-            # ---
+# ---
             # ITSMCore
-            # ---
+# ---
             TypeID => 1,
 
-            # ---
+# ---
         },
     },
 
@@ -272,12 +273,12 @@ my $ItemData = [
             ValidID => 1,
             UserID  => 1,
 
-            # ---
+# ---
             # ITSMCore
-            # ---
+# ---
             TypeID => 1,
 
-            # ---
+# ---
         },
     },
 
@@ -287,12 +288,12 @@ my $ItemData = [
             ValidID => 1,
             UserID  => 1,
 
-            # ---
+# ---
             # ITSMCore
-            # ---
+# ---
             TypeID => 1,
 
-            # ---
+# ---
         },
     },
 
@@ -302,12 +303,12 @@ my $ItemData = [
             Name   => $SLAName[0] . 'UPDATE1',
             UserID => 1,
 
-            # ---
+# ---
             # ITSMCore
-            # ---
+# ---
             TypeID => 1,
 
-            # ---
+# ---
         },
     },
 
@@ -317,12 +318,12 @@ my $ItemData = [
             Name    => $SLAName[0] . 'UPDATE1',
             ValidID => 1,
 
-            # ---
+# ---
             # ITSMCore
-            # ---
+# ---
             TypeID => 1,
 
-            # ---
+# ---
         },
     },
 
@@ -334,12 +335,12 @@ my $ItemData = [
             ValidID    => 1,
             UserID     => 1,
 
-            # ---
+# ---
             # ITSMCore
-            # ---
+# ---
             TypeID => 1,
 
-            # ---
+# ---
         },
     },
 
@@ -351,12 +352,12 @@ my $ItemData = [
             ValidID    => 1,
             UserID     => 1,
 
-            # ---
+# ---
             # ITSMCore
-            # ---
+# ---
             TypeID => 1,
 
-            # ---
+# ---
         },
     },
 
@@ -368,12 +369,12 @@ my $ItemData = [
             ValidID    => 1,
             UserID     => 1,
 
-            # ---
+# ---
             # ITSMCore
-            # ---
+# ---
             TypeID => 1,
 
-            # ---
+# ---
         },
     },
 
@@ -385,12 +386,12 @@ my $ItemData = [
             ValidID    => 1,
             UserID     => 1,
 
-            # ---
+# ---
             # ITSMCore
-            # ---
+# ---
             TypeID => 2,
 
-            # ---
+# ---
         },
         AddGet => {
             ServiceIDs          => [ $ServiceIDs[0] ],
@@ -407,12 +408,12 @@ my $ItemData = [
             CreateBy            => 1,
             ChangeBy            => 1,
 
-            # ---
+# ---
             # ITSMCore
-            # ---
+# ---
             TypeID => 2,
 
-            # ---
+# ---
         },
     },
 
@@ -424,12 +425,12 @@ my $ItemData = [
             ValidID    => 1,
             UserID     => 1,
 
-            # ---
+# ---
             # ITSMCore
-            # ---
+# ---
             TypeID => 2,
 
-            # ---
+# ---
         },
         AddGet => {
             ServiceIDs          => [ $ServiceIDs[0], $ServiceIDs[1] ],
@@ -446,12 +447,12 @@ my $ItemData = [
             CreateBy            => 1,
             ChangeBy            => 1,
 
-            # ---
+# ---
             # ITSMCore
-            # ---
+# ---
             TypeID => 2,
 
-            # ---
+# ---
         },
     },
 
@@ -462,12 +463,12 @@ my $ItemData = [
             ValidID => 1,
             UserID  => 1,
 
-            # ---
+# ---
             # ITSMCore
-            # ---
+# ---
             TypeID => 1,
 
-            # ---
+# ---
         },
     },
 
@@ -487,12 +488,12 @@ my $ItemData = [
             Comment             => 'TestComment2',
             UserID              => 1,
 
-            # ---
+# ---
             # ITSMCore
-            # ---
+# ---
             TypeID => 1,
 
-            # ---
+# ---
         },
         AddGet => {
             ServiceIDs          => [ $ServiceIDs[0], $ServiceIDs[1], $ServiceIDs[2] ],
@@ -509,12 +510,12 @@ my $ItemData = [
             CreateBy            => 1,
             ChangeBy            => 1,
 
-            # ---
+# ---
             # ITSMCore
-            # ---
+# ---
             TypeID => 1,
 
-            # ---
+# ---
         },
     },
 
@@ -524,12 +525,12 @@ my $ItemData = [
             ValidID => 1,
             UserID  => 1,
 
-            # ---
+# ---
             # ITSMCore
-            # ---
+# ---
             TypeID => 1,
 
-            # ---
+# ---
         },
     },
 
@@ -539,12 +540,12 @@ my $ItemData = [
             Name   => $SLAName[3] . 'UPDATE1',
             UserID => 1,
 
-            # ---
+# ---
             # ITSMCore
-            # ---
+# ---
             TypeID => 1,
 
-            # ---
+# ---
         },
     },
 
@@ -554,12 +555,12 @@ my $ItemData = [
             Name    => $SLAName[3] . 'UPDATE1',
             ValidID => 1,
 
-            # ---
+# ---
             # ITSMCore
-            # ---
+# ---
             TypeID => 1,
 
-            # ---
+# ---
         },
     },
 
@@ -579,12 +580,12 @@ my $ItemData = [
             Comment             => 'TestComment2UPDATE2',
             UserID              => $UserIDs[0],
 
-            # ---
+# ---
             # ITSMCore
-            # ---
+# ---
             TypeID => 2,
 
-            # ---
+# ---
         },
         UpdateGet => {
             ServiceIDs          => [],
@@ -601,12 +602,12 @@ my $ItemData = [
             CreateBy            => 1,
             ChangeBy            => $UserIDs[0],
 
-            # ---
+# ---
             # ITSMCore
-            # ---
+# ---
             TypeID => 2,
 
-            # ---
+# ---
         },
     },
 
@@ -626,12 +627,12 @@ my $ItemData = [
             Comment             => 'TestComment2UPDATE3',
             UserID              => $UserIDs[1],
 
-            # ---
+# ---
             # ITSMCore
-            # ---
+# ---
             TypeID => 1,
 
-            # ---
+# ---
         },
         UpdateGet => {
             ServiceIDs          => [ $ServiceIDs[2] ],
@@ -648,12 +649,12 @@ my $ItemData = [
             CreateBy            => 1,
             ChangeBy            => $UserIDs[1],
 
-            # ---
+# ---
             # ITSMCore
-            # ---
+# ---
             TypeID => 1,
 
-            # ---
+# ---
         },
     },
 
@@ -666,12 +667,12 @@ my $ItemData = [
             Comment    => " \t \n \r Test Comment \t \n \r ",
             UserID     => 1,
 
-            # ---
+# ---
             # ITSMCore
-            # ---
+# ---
             TypeID => 2,
 
-            # ---
+# ---
         },
         AddGet => {
             ServiceIDs          => [ $ServiceIDs[0] ],
@@ -688,12 +689,12 @@ my $ItemData = [
             CreateBy            => 1,
             ChangeBy            => 1,
 
-            # ---
+# ---
             # ITSMCore
-            # ---
+# ---
             TypeID => 2,
 
-            # ---
+# ---
         },
     },
 
@@ -706,12 +707,12 @@ my $ItemData = [
             Comment    => " \t \n \r Test Comment UPDATE1 \t \n \r ",
             UserID     => $UserIDs[1],
 
-            # ---
+# ---
             # ITSMCore
-            # ---
+# ---
             TypeID => 1,
 
-            # ---
+# ---
         },
         UpdateGet => {
             ServiceIDs          => [ $ServiceIDs[1] ],
@@ -728,12 +729,12 @@ my $ItemData = [
             CreateBy            => 1,
             ChangeBy            => $UserIDs[1],
 
-            # ---
+# ---
             # ITSMCore
-            # ---
+# ---
             TypeID => 1,
 
-            # ---
+# ---
         },
     },
 
@@ -745,12 +746,12 @@ my $ItemData = [
             Comment => ' Ѡ Ѥ TestComment5 Ϡ Ω ',
             UserID  => 1,
 
-            # ---
+# ---
             # ITSMCore
-            # ---
+# ---
             TypeID => 3,
 
-            # ---
+# ---
         },
         AddGet => {
             ServiceIDs          => [],
@@ -767,12 +768,12 @@ my $ItemData = [
             CreateBy            => 1,
             ChangeBy            => 1,
 
-            # ---
+# ---
             # ITSMCore
-            # ---
+# ---
             TypeID => 3,
 
-            # ---
+# ---
         },
     },
 
@@ -784,12 +785,12 @@ my $ItemData = [
             Comment => ' Ѡ Ѥ TestComment5 Ϡ Ω UPDATE1',
             UserID  => $UserIDs[0],
 
-            # ---
+# ---
             # ITSMCore
-            # ---
+# ---
             TypeID => 1,
 
-            # ---
+# ---
         },
         UpdateGet => {
             ServiceIDs          => [],
@@ -806,12 +807,12 @@ my $ItemData = [
             CreateBy            => 1,
             ChangeBy            => $UserIDs[0],
 
-            # ---
+# ---
             # ITSMCore
-            # ---
+# ---
             TypeID => 1,
 
-            # ---
+# ---
         },
     },
 
@@ -824,12 +825,12 @@ my $ItemData = [
             Comment    => ' [test]%*\\ Test Comment [test]%*\\ ',
             UserID     => 1,
 
-            # ---
+# ---
             # ITSMCore
-            # ---
+# ---
             TypeID => 1,
 
-            # ---
+# ---
         },
         AddGet => {
             ServiceIDs          => [],
@@ -846,12 +847,12 @@ my $ItemData = [
             CreateBy            => 1,
             ChangeBy            => 1,
 
-            # ---
+# ---
             # ITSMCore
-            # ---
+# ---
             TypeID => 1,
 
-            # ---
+# ---
         },
     },
 
@@ -864,12 +865,12 @@ my $ItemData = [
             Comment    => ' [test]%*\\ Test Comment UPDATE1 [test]%*\\ ',
             UserID     => $UserIDs[1],
 
-            # ---
+# ---
             # ITSMCore
-            # ---
+# ---
             TypeID => 2,
 
-            # ---
+# ---
         },
         UpdateGet => {
             ServiceIDs          => [],
@@ -886,12 +887,12 @@ my $ItemData = [
             CreateBy            => 1,
             ChangeBy            => $UserIDs[1],
 
-            # ---
+# ---
             # ITSMCore
-            # ---
+# ---
             TypeID => 2,
 
-            # ---
+# ---
         },
     },
 ];
@@ -1076,4 +1077,4 @@ $Self->Is(
 
 # cleanup is done by RestoreDatabase
 
-1;
+$Self->DoneTesting();

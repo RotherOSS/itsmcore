@@ -2,7 +2,9 @@
 # OTOBO is a web-based ticketing system for service organisations.
 # --
 # Copyright (C) 2001-2020 OTRS AG, https://otrs.com/
-# Copyright (C) 2019-2021 Rother OSS GmbH, https://otobo.de/
+# Copyright (C) 2019-2026 Rother OSS GmbH, https://otobo.io/
+# --
+# $origin: otobo - ff9e297baf287e16071d3ac6ad7f6c13f11ac7fa - scripts/test/Selenium/Output/TicketZoom/TicketInformation.t
 # --
 # This program is free software: you can redistribute it and/or modify it under
 # the terms of the GNU General Public License as published by the Free Software
@@ -13,19 +15,21 @@
 # You should have received a copy of the GNU General Public License
 # along with this program. If not, see <https://www.gnu.org/licenses/>.
 # --
-# This software comes with ABSOLUTELY NO WARRANTY. For details, see
-# the enclosed file COPYING for license information (GPL). If you
-# did not receive this file, see https://www.gnu.org/licenses/gpl-3.0.txt.
-# --
 
 use strict;
 use warnings;
 use utf8;
-use POSIX qw( floor );
+
+# Set up the test driver $Self when we are running as a standalone script.
+use Kernel::System::UnitTest::RegisterDriver;
 
 use vars (qw($Self));
 
-my $Selenium = $Kernel::OM->Get('Kernel::System::UnitTest::Selenium');
+use POSIX qw( floor );
+
+# OTOBO modules
+use Kernel::System::UnitTest::Selenium;
+my $Selenium = Kernel::System::UnitTest::Selenium->new( LogExecuteCommandActive => 1 );
 
 $Selenium->RunTest(
     sub {
@@ -167,9 +171,9 @@ $Selenium->RunTest(
             "QueueID $QueueID is created"
         );
 
-        # ---
+# ---
         # ITSMCore
-        # ---
+# ---
 
         # Get the list of service types from general catalog.
         my $ServiceTypeList = $Kernel::OM->Get('Kernel::System::GeneralCatalog')->ItemList(
@@ -187,19 +191,19 @@ $Selenium->RunTest(
         # Build a lookup hash.
         my %SLATypeName2ID = reverse %{$SLATypeList};
 
-        # ---
+# ---
 
         # Create test service.
         my $ServiceID = $Kernel::OM->Get('Kernel::System::Service')->ServiceAdd(
             Name => $TicketData{Service},
 
-            # ---
+# ---
             # ITSMCore
-            # ---
+# ---
             TypeID      => $ServiceTypeName2ID{Training},
             Criticality => '3 normal',
 
-            # ---
+# ---
             ValidID => 1,
             Comment => 'Selenium Service',
             UserID  => 1,
@@ -219,12 +223,12 @@ $Selenium->RunTest(
             ServiceIDs => [$ServiceID],
             Name       => $TicketData{SLA},
 
-            # ---
+# ---
             # ITSMCore
-            # ---
+# ---
             TypeID => $SLATypeName2ID{Other},
 
-            # ---
+# ---
             FirstResponseTime => $EscalationTimes{FirstResponseTime},
             UpdateTime        => $EscalationTimes{UpdateTime},
             SolutionTime      => $EscalationTimes{SolutionTime},
@@ -524,15 +528,15 @@ $Selenium->RunTest(
                 Message => "SLAID $SLAID is deleted",
             },
 
-            # ---
+# ---
             # ITSMCore
-            # ---
+# ---
             {
                 SQL     => "DELETE FROM service_preferences WHERE service_id = $ServiceID",
                 Message => "Service preferences for $ServiceID is deleted",
             },
 
-            # ---
+# ---
             {
                 SQL     => "DELETE FROM service WHERE id = $ServiceID",
                 Message => "ServiceID $ServiceID is deleted",
@@ -563,4 +567,4 @@ $Selenium->RunTest(
     }
 );
 
-1;
+$Self->DoneTesting();
