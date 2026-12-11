@@ -27,7 +27,7 @@ sub Data {
     $Self->{Translation}->{'Criticality ↔ Impact ↔ Priority'} = 'Kritikusság ↔ Hatás ↔ Prioritás';
     $Self->{Translation}->{'Manage the priority result of combinating Criticality ↔ Impact.'} =
         'A Kritikusság ↔ Hatás összetétel prioritás eredményének kezelése.';
-    $Self->{Translation}->{'Priority allocation'} = 'Prioritáslefoglalás';
+    $Self->{Translation}->{'Priority allocation'} = 'Prioritás lefoglalás';
 
     # Template: AdminSLA
     $Self->{Translation}->{'Minimum Time Between Incidents'} = 'Az incidensek közti legkisebb idő';

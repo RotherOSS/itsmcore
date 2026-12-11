@@ -4,7 +4,7 @@
 # Copyright (C) 2001-2020 OTRS AG, https://otrs.com/
 # Copyright (C) 2019-2026 Rother OSS GmbH, https://otobo.io/
 # --
-# $origin: otobo - 6efdc7bf2a3325277cd79a60f0f2407f8ad59e87 - scripts/test/Selenium/Agent/AgentStatistics/Import.t
+# $origin: otobo - 5ef86388fd423121cbc1f094d6c7c8653a469334 - scripts/test/Selenium/Agent/AgentStatistics/Import.t
 # --
 # This program is free software: you can redistribute it and/or modify it under
 # the terms of the GNU General Public License as published by the Free Software
@@ -76,13 +76,13 @@ $Selenium->RunTest(
             my $ServiceID = $ServiceObject->ServiceAdd(
                 %{$Service},
 
-                # ---
+# ---
                 # ITSMCore
-                # ---
+# ---
                 TypeID      => 1,
                 Criticality => '3 normal',
 
-                # ---
+# ---
                 ValidID => 1,
                 UserID  => 1,
             );
@@ -114,12 +114,12 @@ $Selenium->RunTest(
             my $SLAID = $SLAObject->SLAAdd(
                 %{$SLA},
 
-                # ---
+# ---
                 # ITSMCore
-                # ---
+# ---
                 TypeID => 1,
 
-                # ---
+# ---
                 ValidID => 1,
                 UserID  => 1,
             );
@@ -271,8 +271,7 @@ $Selenium->RunTest(
             Element => '#EditDialog select',
             Value   => 'XAxisServiceIDs',
         );
-        $Selenium->find_element( "#DialogButton1", 'css' )->click();
-        $Selenium->WaitFor( JavaScript => "return !\$('.Dialog.Modal').length;" );
+        $Selenium->find_element( "#DialogButton1", 'css' )->VerifiedClick();
 
         # Check Y-axis configuration dialog.
         $Selenium->find_element( ".EditYAxis", 'css' )->click();
@@ -285,8 +284,7 @@ $Selenium->RunTest(
             Element => '#EditDialog select',
             Value   => 'YAxisSLAIDs',
         );
-        $Selenium->find_element( "#DialogButton1", 'css' )->click();
-        $Selenium->WaitFor( JavaScript => "return !\$('.Dialog.Modal').length;" );
+        $Selenium->find_element( "#DialogButton1", 'css' )->VerifiedClick();
 
         # Check Restrictions configuration dialog.
         $Selenium->find_element("//span[contains(.,\'Filter\')]")->click();
@@ -306,8 +304,7 @@ $Selenium->RunTest(
             Element => '#EditDialog #RestrictionsQueueIDs',
             Value   => 3,
         );
-        $Selenium->find_element( "#DialogButton1", 'css' )->click();
-        $Selenium->WaitFor( JavaScript => "return !\$('.Dialog.Modal').length;" );
+        $Selenium->find_element( "#DialogButton1", 'css' )->VerifiedClick();
 
         # Save and finish edit.
         $Selenium->find_element("//button[\@name='SaveAndFinish'][\@type='submit']")->VerifiedClick();
