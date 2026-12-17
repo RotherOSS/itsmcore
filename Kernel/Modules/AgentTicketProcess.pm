@@ -4457,7 +4457,7 @@ sub _RenderPriority {
             );
 
             $SelectedValue = $PriorityObject->PriorityLookup(
-                Priority => $PriorityID,
+                PriorityID => $PriorityID,
             );
 
             # if we enforce CIPAllocation in any case delete all other priority options
